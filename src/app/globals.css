@@ -1,28 +1,15 @@
 @import 'tailwindcss';
 
-/* Light = "Pop de calle", dark = deep charcoal with lime. */
-:root,
-[data-theme='light'] {
-  --background: #f7f5f2;
-  --surface: #ffffff;
-  --foreground: #14121a;
-  --muted: #5b5766;
-  --border: #e3dfd8;
-  --accent: #2b4bff;
-  --accent-foreground: #ffffff;
-  --sale: #e8362b;
-  color-scheme: light;
-}
-
-[data-theme='dark'] {
-  --background: #0f0f12;
-  --surface: #1a1a20;
-  --foreground: #f2eee6;
-  --muted: #a6a2ad;
-  --border: #2c2c35;
-  --accent: #c6f135;
-  --accent-foreground: #0f0f12;
-  --sale: #ff7a6b;
+/* Single blue theme: white type on deep blue, cyan accent. Provisional blues until the reference image is supplied. */
+:root {
+  --background: #06205a;
+  --surface: #0b2f7a;
+  --foreground: #ffffff;
+  --muted: #b8c9ee;
+  --border: #2456b8;
+  --accent: #01bdfb;
+  --accent-foreground: #06205a;
+  --sale: #ff8a7a;
   color-scheme: dark;
 }
 
