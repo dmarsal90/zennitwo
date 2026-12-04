@@ -5,10 +5,10 @@ import type { FilterOptions, Taxonomy } from '../domain/schemas';
 import { FiltersLive } from './filters-live';
 
 const control =
-  'border-border bg-background rounded-xl hover:border-foreground/40 focus:border-accent-ink w-full border px-3 py-2.5 text-sm transition-colors';
+  'border-border bg-foreground/10 rounded-xl hover:border-foreground/40 focus:border-accent-ink w-full border px-3 py-2.5 text-sm transition-colors';
 const labelClass = 'text-muted block text-xs font-semibold tracking-wide uppercase';
 const chip =
-  'border-border bg-background hover:border-foreground/40 peer-checked:bg-foreground peer-checked:text-background peer-checked:border-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-1 text-sm transition-colors select-none';
+  'border-border bg-foreground/10 hover:border-foreground/40 peer-checked:bg-foreground peer-checked:text-accent-foreground peer-checked:border-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-1 text-sm transition-colors select-none';
 
 function Select({
   name,
@@ -93,7 +93,7 @@ function ColourPicker({
   if (items.length === 0) return null;
   const chosen = items.filter((i) => selected.includes(i.slug));
   return (
-    <details className="group border-border bg-background rounded-xl border">
+    <details className="group border-border bg-foreground/10 rounded-xl border">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-3 text-sm select-none [&::-webkit-details-marker]:hidden">
         <span className={labelClass}>{legend}</span>
         {chosen.length > 0 && (
@@ -252,7 +252,7 @@ export function FiltersForm({
                 className={control}
               />
             </label>
-            <label className="border-border bg-background rounded-control hover:border-foreground/40 flex min-h-11 cursor-pointer items-center justify-between gap-3 self-end border px-3 text-sm transition-colors">
+            <label className="border-border bg-foreground/10 rounded-control hover:border-foreground/40 flex min-h-11 cursor-pointer items-center justify-between gap-3 self-end border px-3 text-sm transition-colors">
               {s.on_sale}
               <input
                 type="checkbox"
