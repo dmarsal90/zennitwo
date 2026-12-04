@@ -38,7 +38,7 @@ export function BrandMarquee({ brands, label, locale }: { brands: Brand[]; label
   );
 
   return (
-    <section aria-label={label} className="text-muted group mt-12 flex overflow-hidden">
+    <section aria-label={label} className="text-surface group mt-12 flex overflow-hidden">
       {group(false)}
       <span className="contents motion-reduce:hidden">{group(true)}</span>
     </section>

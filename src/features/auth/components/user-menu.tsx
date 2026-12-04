@@ -7,7 +7,7 @@ import type { Dictionary } from '@/i18n/get-dictionary';
 import { logout } from '../actions';
 import { Avatar } from './avatar';
 
-const item = 'hover:bg-background block w-full rounded-control px-3 py-2 text-left text-sm';
+const item = 'hover:bg-foreground/10 block w-full rounded-control px-3 py-2 text-left text-sm';
 
 export function UserMenu({
   user,

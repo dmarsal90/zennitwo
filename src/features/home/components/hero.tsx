@@ -6,8 +6,8 @@ import { HeroReveal } from './hero-reveal';
 
 export function Hero({ locale, dict, image }: { locale: Locale; dict: Dictionary; image: string | null }) {
   return (
-    <section className="bg-surface rounded-card grid overflow-hidden md:grid-cols-[55fr_45fr]">
-      <HeroReveal className="max-w-3xl px-6 py-16 md:px-12 md:py-24">
+    <section className="rounded-card grid overflow-hidden md:grid-cols-[55fr_45fr]">
+      <HeroReveal className="bg-surface max-w-3xl px-6 py-16 md:px-12 md:py-24">
         <p
           data-reveal
           data-reveal-fade
@@ -33,7 +33,7 @@ export function Hero({ locale, dict, image }: { locale: Locale; dict: Dictionary
           {dict.hero.cta}
         </Link>
       </HeroReveal>
-      <div className="bg-accent relative min-h-80 md:min-h-[34rem]">
+      <div className="bg-background relative min-h-80 md:min-h-[34rem]">
         {image && (
           <>
             {/* Decorative: the headline already says what the section is about.
