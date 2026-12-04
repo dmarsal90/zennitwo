@@ -6,7 +6,7 @@ import { HeroReveal } from './hero-reveal';
 
 export function Hero({ locale, dict, image }: { locale: Locale; dict: Dictionary; image: string | null }) {
   return (
-    <section className={`bg-surface rounded-card overflow-hidden ${image ? 'grid md:grid-cols-2' : ''}`}>
+    <section className="bg-surface rounded-card grid overflow-hidden md:grid-cols-[55fr_45fr]">
       <HeroReveal className="max-w-3xl px-6 py-16 md:px-12 md:py-24">
         <p
           data-reveal
@@ -33,21 +33,23 @@ export function Hero({ locale, dict, image }: { locale: Locale; dict: Dictionary
           {dict.hero.cta}
         </Link>
       </HeroReveal>
-      {image && (
-        <div className="relative min-h-80 md:min-h-[34rem]">
-          {/* Decorative: the headline already says what the section is about.
+      <div className="bg-accent relative min-h-80 md:min-h-[34rem]">
+        {image && (
+          <>
+            {/* Decorative: the headline already says what the section is about.
               shortcut: unoptimized until the image host is known, then add remotePatterns and drop this. */}
-          <Image
-            src={image}
-            alt=""
-            fill
-            priority
-            unoptimized
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-      )}
+            <Image
+              src={image}
+              alt=""
+              fill
+              priority
+              unoptimized
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="object-contain object-bottom p-6 md:p-10"
+            />
+          </>
+        )}
+      </div>
     </section>
   );
 }
