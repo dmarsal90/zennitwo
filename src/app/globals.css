@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Single blue theme: white type on deep blue, cyan accent. Provisional blues until the reference image is supplied. */
+/* Single blue theme: white type on deep blue, cyan accent (#01BDFB, the reference colour). */
 :root {
   --background: #06205a;
   --surface: #0b2f7a;
@@ -9,6 +9,7 @@
   --border: #2456b8;
   --accent: #01bdfb;
   --accent-foreground: #06205a;
+  --accent-ink: #01bdfb;
   --sale: #ff8a7a;
   color-scheme: dark;
 }
@@ -21,12 +22,22 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
   --color-sale: var(--sale);
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
   --radius-card: 1.5rem;
   --radius-panel: 1rem;
   --radius-control: 0.75rem;
+}
+
+/* Native checkboxes, radios and progress bars take the theme colour instead of the browser's default blue. */
+:root {
+  accent-color: var(--accent-ink);
+}
+
+html {
+  scrollbar-color: var(--accent) var(--background);
 }
 
 body {
@@ -36,16 +47,291 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 
+/* Status-page illustrations (src/components/status-art.tsx). */
+.art * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.art-search {
+  animation: art-search 7s ease-in-out infinite;
+}
+.art-qmark {
+  animation: art-wobble 1.6s ease-in-out infinite;
+}
+.art-line {
+  animation: art-fade 2.4s ease-in-out infinite;
+}
+.art-line:nth-of-type(2) {
+  animation-delay: 0.4s;
+}
+.art-line:nth-of-type(3) {
+  animation-delay: 0.8s;
+}
+.art-cable-left {
+  transform-origin: 0 50%;
+  animation: art-twitch-left 2.8s ease-in-out infinite;
+}
+.art-cable-right {
+  transform-origin: 100% 50%;
+  animation: art-twitch-right 2.8s ease-in-out infinite;
+}
+.art-spark {
+  animation: art-spark 1.4s steps(1, end) infinite;
+}
+.art-spark-alt {
+  animation: art-spark 1.4s steps(1, end) infinite 0.7s;
+}
+.art-shield {
+  animation: art-shake 4s ease-in-out infinite;
+}
+.art-ring {
+  animation: art-ring 2.6s ease-out infinite;
+}
+.art-scan {
+  animation: art-scan 3.2s ease-in-out infinite;
+}
+.art-shackle {
+  transform-origin: 50% 100%;
+  animation: art-wobble 4s ease-in-out infinite;
+}
+
+@keyframes art-search {
+  0%,
+  100% {
+    transform: translate(-28px, -6px) rotate(-8deg);
+  }
+  25% {
+    transform: translate(34px, -22px) rotate(6deg);
+  }
+  50% {
+    transform: translate(22px, 30px) rotate(-4deg);
+  }
+  75% {
+    transform: translate(-30px, 24px) rotate(8deg);
+  }
+}
+@keyframes art-wobble {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes art-fade {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes art-twitch-left {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  66% {
+    transform: rotate(2deg);
+  }
+  72% {
+    transform: rotate(-3deg);
+  }
+  80% {
+    transform: rotate(0);
+  }
+}
+@keyframes art-twitch-right {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+  60% {
+    transform: rotate(4deg);
+  }
+  66% {
+    transform: rotate(-2deg);
+  }
+  72% {
+    transform: rotate(3deg);
+  }
+  80% {
+    transform: rotate(0);
+  }
+}
+@keyframes art-spark {
+  0% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0;
+  }
+}
+@keyframes art-shake {
+  0%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+  74% {
+    transform: translateX(-6px);
+  }
+  78% {
+    transform: translateX(6px);
+  }
+  82% {
+    transform: translateX(-4px);
+  }
+  86% {
+    transform: translateX(4px);
+  }
+  90% {
+    transform: translateX(0);
+  }
+}
+@keyframes art-ring {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@keyframes art-scan {
+  0%,
+  100% {
+    transform: translateY(-62px);
+  }
+  50% {
+    transform: translateY(62px);
+  }
+}
+
+/* Shop results: cards glide to their new place when sorting or filtering, new ones fade in, removed ones fade out. */
+::view-transition-group(.product-move) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(.vt-out) {
+  animation: vt-fade 160ms ease-in both reverse;
+}
+::view-transition-new(.vt-in) {
+  animation: vt-fade 260ms ease-out 120ms both;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .art * {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@theme {
+  --animate-marquee: marquee 30s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Filter dropdowns: a rounded, themed menu where the browser supports customizable selects (Chromium); elsewhere a
+   native select with the same closed look (the open list stays the browser's own). */
+.themed-select {
+  appearance: none;
+  background: var(--background)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8794' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 0.75rem center / 1.25rem;
+  padding-right: 2.5rem;
+}
+
+@supports (appearance: base-select) {
+  .themed-select,
+  .themed-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .themed-select {
+    background: var(--background);
+    padding-right: 0.75rem;
+  }
+
+  .themed-select::picker-icon {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238a8794' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    transition: rotate 0.2s;
+  }
+
+  .themed-select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .themed-select::picker(select) {
+    margin-top: 0.375rem;
+    padding: 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  }
+
+  .themed-select option {
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    cursor: pointer;
+  }
+
+  .themed-select option:hover,
+  .themed-select option:focus-visible {
+    background: var(--border);
+    outline: none;
+  }
+
+  .themed-select option:checked {
+    font-weight: 600;
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
   }
 }
