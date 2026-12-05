@@ -1,34 +1,45 @@
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 export const statusAction =
-  'rounded-full border border-border px-5 py-2 font-semibold transition-colors hover:border-accent-ink';
-export const statusPrimaryAction = 'bg-accent text-accent-foreground rounded-full px-5 py-2 font-semibold';
+  'inline-flex min-h-11 items-center rounded-full border border-foreground px-6 font-semibold transition-colors hover:bg-surface';
+export const statusPrimaryAction =
+  'inline-flex min-h-11 items-center rounded-full bg-accent px-6 font-semibold text-accent-foreground transition-opacity hover:opacity-85';
 
+/** Shared 403/404/500 view: the copy comes first in the DOM (and on mobile), the illustration (public/status/{code}.webp) after it. */
 export function StatusPage({
-  art,
   code,
   title,
   text,
   children,
 }: {
-  art: ReactNode;
   code: string;
   title: string;
   text: string;
   children: ReactNode;
 }) {
   return (
-    <section className="mx-auto flex min-h-[60dvh] max-w-xl flex-col items-center justify-center gap-4 py-16 text-center">
-      {art}
-      <p aria-hidden className="font-display text-accent-ink text-2xl font-bold tracking-widest">
-        {code}
-      </p>
-      <h1 className="font-display text-3xl font-bold md:text-4xl">
-        <span className="sr-only">{code}: </span>
-        {title}
-      </h1>
-      <p className="text-muted">{text}</p>
-      <div className="mt-4 flex flex-wrap justify-center gap-3">{children}</div>
+    <section className="mx-auto grid min-h-[60dvh] max-w-6xl items-center gap-8 py-4 md:grid-cols-[55fr_45fr] md:gap-12 md:py-10">
+      <div className="status-rise">
+        <p aria-hidden className="font-display text-7xl leading-none font-extrabold md:text-9xl">
+          {code}
+        </p>
+        <h1 className="font-display mt-4 text-4xl leading-[1.1] font-extrabold md:text-6xl">
+          <span className="sr-only">{code}: </span>
+          {title}
+        </h1>
+        <p className="text-muted mt-4 max-w-md text-lg">{text}</p>
+        <div className="mt-8 flex flex-wrap gap-3">{children}</div>
+      </div>
+      <Image
+        src={`/status/${code}.webp`}
+        alt=""
+        width={960}
+        height={960}
+        priority
+        sizes="(min-width: 768px) 40vw, 100vw"
+        className="shadow-product aspect-square w-full max-w-md justify-self-center md:max-w-none md:justify-self-end"
+      />
     </section>
   );
 }
