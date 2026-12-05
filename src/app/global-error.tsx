@@ -16,7 +16,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
   return (
     <html lang={locale}>
       <body className="min-h-dvh p-4">
-        <div className="bg-panel rounded-card mx-auto max-w-3xl p-5">
+        <div className="mx-auto max-w-3xl p-5">
           <StatusPage art={<BrokenCableArt />} {...copy.error}>
             <button type="button" onClick={() => retry()} className={statusPrimaryAction}>
               {copy.retry}
