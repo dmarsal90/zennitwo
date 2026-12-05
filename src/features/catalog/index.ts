@@ -1,4 +1,4 @@
-export { getCollections, getFeaturedBrands, getHeroImage } from './api/home-data';
+export { getCollections, getHeroImage } from './api/home-data';
 export {
   getBrands,
   getCategories,

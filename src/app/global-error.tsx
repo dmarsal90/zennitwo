@@ -7,7 +7,7 @@ import { defaultLocale, hasLocale } from '@/i18n/config';
 import { getStatusCopy } from '@/i18n/status';
 import './globals.css';
 
-// Replaces the root layout, so it has no header, fonts or theme script; it only has to be readable.
+// Replaces the root layout, so it has no header or fonts; it only has to be readable.
 export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
   const segment = usePathname().split('/')[1];
   const locale = hasLocale(segment) ? segment : defaultLocale;

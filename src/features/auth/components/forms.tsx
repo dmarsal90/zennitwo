@@ -52,7 +52,7 @@ function Field({
         className={control}
       />
       {error && (
-        <p id={`${name}-error`} className="text-sale text-sm">
+        <p id={`${name}-error`} className="text-accent-foreground text-sm font-semibold">
           {error}
         </p>
       )}
@@ -92,7 +92,7 @@ function Form({
       ) : (
         <>
           {state.error && (
-            <p role="alert" className="text-sale text-sm">
+            <p role="alert" className="text-accent-foreground text-sm font-semibold">
               {message(copy, state.error)}
             </p>
           )}
