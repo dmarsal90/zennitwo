@@ -3,53 +3,33 @@ import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/get-dictionary';
 import { HeroReveal } from './hero-reveal';
+import { HeroVideo } from './hero-video';
 
-export function Hero({ locale, dict, image }: { locale: Locale; dict: Dictionary; image: string | null }) {
+export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section className="rounded-card grid overflow-hidden md:grid-cols-[55fr_45fr]">
-      <HeroReveal className="bg-panel max-w-3xl px-6 py-16 md:px-8 md:py-24">
-        <p
-          data-reveal
-          data-reveal-fade
-          className="text-accent-ink text-sm font-semibold tracking-widest uppercase"
-        >
-          {dict.hero.eyebrow}
-        </p>
-        <h1
-          data-reveal
-          className="font-display mt-4 text-5xl leading-none font-extrabold tracking-tight md:text-7xl"
-        >
+    <section className="relative isolate h-[22.5rem] overflow-hidden bg-black text-white sm:h-[30rem] lg:h-[35rem]">
+      {/* Decorative: the headline says what the section is about. Always painted, the video fades in over it. */}
+      <Image
+        src="/hero/poster.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-10 object-cover object-[62%_center] sm:object-center"
+      />
+      <HeroVideo playLabel={dict.hero.play} pauseLabel={dict.hero.pause} />
+      <HeroReveal className="relative flex h-full max-w-2xl flex-col items-start justify-center px-6 md:px-12">
+        <h1 data-reveal className="font-display text-4xl leading-[1.1] font-bold sm:text-5xl lg:text-6xl">
           {dict.hero.title}
         </h1>
-        <p data-reveal data-reveal-fade className="text-muted mt-6 max-w-xl text-lg">
-          {dict.hero.subtitle}
-        </p>
         <Link
           href={`/${locale}/shop`}
           data-reveal
-          data-reveal-fade
-          className="bg-accent text-accent-foreground rounded-control mt-8 inline-flex min-h-12 items-center px-8 font-semibold transition-transform active:scale-95"
+          className="mt-4 inline-flex min-h-11 items-center text-lg font-medium underline underline-offset-8 hover:no-underline"
         >
           {dict.hero.cta}
         </Link>
       </HeroReveal>
-      <div className="bg-background relative min-h-80 md:min-h-[34rem]">
-        {image && (
-          <>
-            {/* Decorative: the headline already says what the section is about.
-              shortcut: unoptimized until the image host is known, then add remotePatterns and drop this. */}
-            <Image
-              src={image}
-              alt=""
-              fill
-              priority
-              unoptimized
-              sizes="(min-width: 768px) 45vw, 100vw"
-              className="object-contain object-bottom p-6 md:p-10"
-            />
-          </>
-        )}
-      </div>
     </section>
   );
 }

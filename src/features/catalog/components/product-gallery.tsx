@@ -8,7 +8,7 @@ export function ProductGallery({ product, dict }: { product: Product; dict: Dict
 
   if (images.length === 0) {
     return (
-      <div className="bg-surface border-border rounded-card text-muted flex aspect-[4/5] items-center justify-center border text-sm">
+      <div className="bg-surface text-muted flex aspect-square items-center justify-center text-sm">
         {dict.shop.no_image}
       </div>
     );
@@ -19,18 +19,20 @@ export function ProductGallery({ product, dict }: { product: Product; dict: Dict
       {images.map((image, index) => (
         <li
           key={image.id}
-          className="bg-surface border-border rounded-card relative aspect-[4/5] w-[85%] shrink-0 snap-center overflow-hidden border lg:w-auto first:lg:col-span-2"
+          className="bg-cyan shadow-product relative aspect-square w-[85%] shrink-0 snap-center p-[clamp(10px,2vw,20px)] lg:w-auto first:lg:col-span-2"
         >
           {/* shortcut: unoptimized until the image host is known, then add remotePatterns and drop this. */}
-          <Image
-            src={image.url}
-            alt={image.alt ?? product.name}
-            fill
-            unoptimized
-            priority={index === 0}
-            sizes="(min-width: 1024px) 50vw, 85vw"
-            className="object-cover"
-          />
+          <div className="relative size-full">
+            <Image
+              src={image.url}
+              alt={image.alt ?? product.name}
+              fill
+              unoptimized
+              priority={index === 0}
+              sizes="(min-width: 1024px) 50vw, 85vw"
+              className="object-contain"
+            />
+          </div>
         </li>
       ))}
     </ul>

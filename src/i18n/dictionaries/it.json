@@ -15,10 +15,10 @@
     "rights": "Tutti i diritti riservati."
   },
   "hero": {
-    "eyebrow": "Nuova stagione",
-    "title": "Vesti la strada",
-    "subtitle": "Streetwear con consegna rapida.",
-    "cta": "Acquista ora"
+    "title": "Fatto per la strada.",
+    "cta": "Scopri la collezione",
+    "pause": "Metti in pausa il video",
+    "play": "Riproduci il video"
   },
   "collections": {
     "title": "Collezioni",
@@ -302,5 +302,8 @@
     "cards_title": "Le tue carte",
     "cards_empty": "Nessuna carta salvata.",
     "err_provider": "Non siamo riusciti a contattare il fornitore dei pagamenti. Riprova più tardi."
+  },
+  "home": {
+    "latest": "Ultimo drop"
   }
 }

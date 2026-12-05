@@ -15,10 +15,10 @@
     "rights": "All rights reserved."
   },
   "hero": {
-    "eyebrow": "New season",
-    "title": "Dress the street",
-    "subtitle": "Streetwear with fast delivery.",
-    "cta": "Shop now"
+    "title": "Made for the streets.",
+    "cta": "Shop the collection",
+    "pause": "Pause video",
+    "play": "Play video"
   },
   "collections": {
     "title": "Collections",
@@ -302,5 +302,8 @@
     "cards_title": "Your cards",
     "cards_empty": "No saved cards yet.",
     "err_provider": "We couldn't reach the payment provider. Try again later."
+  },
+  "home": {
+    "latest": "Latest drop"
   }
 }

@@ -15,10 +15,10 @@
     "rights": "Todos los derechos reservados."
   },
   "hero": {
-    "eyebrow": "Nueva temporada",
-    "title": "Viste la calle",
-    "subtitle": "Streetwear con envío rápido.",
-    "cta": "Comprar ahora"
+    "title": "Hecho para la calle.",
+    "cta": "Ver la colección",
+    "pause": "Pausar vídeo",
+    "play": "Reproducir vídeo"
   },
   "collections": {
     "title": "Colecciones",
@@ -302,5 +302,8 @@
     "cards_title": "Tus tarjetas",
     "cards_empty": "Todavía no hay tarjetas guardadas.",
     "err_provider": "No hemos podido contactar con el proveedor de pagos. Inténtalo más tarde."
+  },
+  "home": {
+    "latest": "Último lanzamiento"
   }
 }
