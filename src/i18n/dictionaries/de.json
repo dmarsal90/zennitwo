@@ -15,10 +15,10 @@
     "rights": "Alle Rechte vorbehalten."
   },
   "hero": {
-    "eyebrow": "Neue Saison",
-    "title": "Kleide die Straße",
-    "subtitle": "Streetwear mit schnellem Versand.",
-    "cta": "Jetzt shoppen"
+    "title": "Gemacht für die Straße.",
+    "cta": "Zur Kollektion",
+    "pause": "Video pausieren",
+    "play": "Video abspielen"
   },
   "collections": {
     "title": "Kollektionen",
@@ -302,5 +302,8 @@
     "cards_title": "Deine Karten",
     "cards_empty": "Noch keine gespeicherten Karten.",
     "err_provider": "Wir konnten den Zahlungsanbieter nicht erreichen. Versuche es später erneut."
+  },
+  "home": {
+    "latest": "Neuester Drop"
   }
 }

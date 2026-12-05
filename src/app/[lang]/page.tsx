@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { lang } from 'next/root-params';
 import { notFound } from 'next/navigation';
-import { getCollections, getHeroImage } from '@/features/catalog';
+import { getCollections, getProductPage, ProductGrid } from '@/features/catalog';
 import { Collections, Hero } from '@/features/home';
 import { JsonLd } from '@/components/json-ld';
 import { defaultLocale, hasLocale, locales } from '@/i18n/config';
@@ -45,10 +45,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const locale = await lang();
   if (!hasLocale(locale)) notFound();
-  const [dict, collections, heroImage] = await Promise.all([
+  const [dict, collections, latest] = await Promise.all([
     getDictionary(locale),
     getCollections(),
-    getHeroImage(),
+    getProductPage({ color: [], size: [], onSale: false, sort: 'newest', page: 1 }),
   ]);
 
   const site = new URL(env.NEXT_PUBLIC_SITE_URL).origin;
@@ -73,7 +73,15 @@ export default async function HomePage() {
         }}
       />
       <div className="space-y-12 md:space-y-16">
-        <Hero locale={locale} dict={dict} image={heroImage} />
+        <Hero locale={locale} dict={dict} />
+        {latest && latest.data.length > 0 && (
+          <section aria-labelledby="latest-drop">
+            <h2 id="latest-drop" className="font-display mb-6 text-3xl font-extrabold md:mb-8 md:text-5xl">
+              {dict.home.latest}
+            </h2>
+            <ProductGrid products={latest.data.slice(0, 4)} locale={locale} dict={dict} />
+          </section>
+        )}
         <Collections collections={collections} locale={locale} dict={dict} />
       </div>
     </>

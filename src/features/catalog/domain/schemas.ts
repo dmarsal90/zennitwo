@@ -16,8 +16,6 @@ export const collectionSchema = z.object({
   image: z.string().nullable().optional(),
 });
 
-export const bannerSchema = z.object({ image: z.string().nullable() });
-
 export type Brand = z.infer<typeof brandSchema>;
 export type Collection = z.infer<typeof collectionSchema>;
 

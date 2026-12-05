@@ -15,10 +15,10 @@
     "rights": "Tous droits réservés."
   },
   "hero": {
-    "eyebrow": "Nouvelle saison",
-    "title": "Habille la rue",
-    "subtitle": "Streetwear avec livraison rapide.",
-    "cta": "Acheter maintenant"
+    "title": "Fait pour la rue.",
+    "cta": "Découvrir la collection",
+    "pause": "Mettre la vidéo en pause",
+    "play": "Lire la vidéo"
   },
   "collections": {
     "title": "Collections",
@@ -302,5 +302,8 @@
     "cards_title": "Vos cartes",
     "cards_empty": "Aucune carte enregistrée.",
     "err_provider": "Nous n'avons pas pu joindre le prestataire de paiement. Réessayez plus tard."
+  },
+  "home": {
+    "latest": "Dernier drop"
   }
 }

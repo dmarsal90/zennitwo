@@ -17,7 +17,7 @@ export function Collections({
 
   return (
     <section id="collections" className="scroll-mt-24">
-      <h2 className="font-display text-3xl font-bold md:text-4xl">{dict.collections.title}</h2>
+      <h2 className="font-display text-3xl font-extrabold md:text-5xl">{dict.collections.title}</h2>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {collections.map((collection) => {
           const photo = Boolean(collection.image);

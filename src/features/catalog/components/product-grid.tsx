@@ -20,17 +20,19 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
     >
       <li>
         <Link href={`/${locale}/shop/${product.slug}`} className="group block">
-          <div className="bg-surface border-border rounded-card relative aspect-[4/5] overflow-hidden border">
+          <div className="bg-cyan shadow-product relative aspect-square p-[clamp(10px,2vw,20px)]">
             {image ? (
               // shortcut: unoptimized until the image host is known, then add remotePatterns and drop this.
-              <Image
-                src={image.url}
-                alt={image.alt ?? product.name}
-                fill
-                unoptimized
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
+              <div className="relative size-full">
+                <Image
+                  src={image.url}
+                  alt={image.alt ?? product.name}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  className="object-contain transition-transform duration-200 group-hover:scale-105"
+                />
+              </div>
             ) : (
               <span className="text-muted flex h-full items-center justify-center text-sm">
                 {dict.shop.no_image}
@@ -46,7 +48,7 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
             {product.brand && (
               <p className="text-muted text-xs tracking-wide uppercase">{product.brand.name}</p>
             )}
-            <h3 className="group-hover:text-accent-ink font-medium">{product.name}</h3>
+            <h3 className="font-medium group-hover:underline">{product.name}</h3>
             <Price amount={product.price} compareAt={product.compare_at_price} locale={locale} />
           </div>
         </Link>
@@ -65,7 +67,7 @@ export function ProductGrid({
   dict: Dictionary;
 }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} locale={locale} dict={dict} />
       ))}
