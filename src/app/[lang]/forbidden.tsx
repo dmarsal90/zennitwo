@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { lang } from 'next/root-params';
-import { ShieldArt } from '@/components/status-art';
-import { StatusPage, statusPrimaryAction } from '@/components/status-page';
+import { StatusPage, statusAction, statusPrimaryAction } from '@/components/status-page';
 import { getStatusCopy } from '@/i18n/status';
 
 export default async function Forbidden() {
@@ -9,8 +8,11 @@ export default async function Forbidden() {
   const copy = getStatusCopy(locale);
 
   return (
-    <StatusPage art={<ShieldArt />} {...copy.forbidden}>
-      <Link href={`/${locale}`} className={statusPrimaryAction}>
+    <StatusPage {...copy.forbidden}>
+      <Link href={`/${locale}/shop`} className={statusPrimaryAction}>
+        {copy.shop}
+      </Link>
+      <Link href={`/${locale}`} className={statusAction}>
         {copy.home}
       </Link>
     </StatusPage>
