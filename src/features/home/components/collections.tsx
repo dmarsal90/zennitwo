@@ -16,7 +16,7 @@ export function Collections({
   if (collections.length === 0) return null;
 
   return (
-    <section className="bg-panel rounded-card p-6 md:p-8">
+    <section id="collections" className="scroll-mt-24">
       <h2 className="font-display text-3xl font-bold md:text-4xl">{dict.collections.title}</h2>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {collections.map((collection) => {
@@ -51,7 +51,7 @@ export function Collections({
                   <p className={photo ? 'text-white/80' : 'text-muted'}>{collection.description}</p>
                 )}
                 {collection.products_count !== undefined && (
-                  <p className={`text-sm font-semibold ${photo ? 'text-accent' : 'text-accent-ink'}`}>
+                  <p className={`text-sm font-semibold ${photo ? 'text-white' : 'text-accent-ink'}`}>
                     {dict.collections[
                       `items_${new Intl.PluralRules(locale).select(collection.products_count) === 'one' ? 'one' : 'other'}`
                     ].replace('{count}', String(collection.products_count))}

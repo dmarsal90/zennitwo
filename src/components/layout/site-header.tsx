@@ -6,14 +6,19 @@ import { LanguageSwitcher } from '@/components/language-switcher';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/get-dictionary';
 
+const navLink = 'inline-flex min-h-11 items-center text-sm font-semibold hover:underline underline-offset-4';
+
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <header className="border-border bg-panel sticky top-0 z-40 border-b">
-      <div className="mx-2 flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2 sm:mx-4 sm:gap-x-4 sm:px-5 md:px-8 xl:mx-auto">
-        <Link href={`/${locale}`} className="font-display text-lg font-bold sm:text-xl">
+    <header className="border-border bg-background sticky top-0 z-40 border-b">
+      <div className="mx-auto flex max-w-[100rem] flex-wrap items-center justify-between gap-x-4 px-4 sm:grid sm:min-h-20 sm:grid-cols-[1fr_auto_1fr] sm:px-6 lg:px-8">
+        <Link
+          href={`/${locale}`}
+          className="font-display order-1 inline-flex min-h-14 items-center text-xl font-extrabold tracking-tight uppercase sm:order-2 sm:text-3xl"
+        >
           {dict.meta.title}
         </Link>
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="order-2 flex items-center gap-1.5 sm:order-3 sm:gap-2 sm:justify-self-end">
           <LanguageSwitcher current={locale} label={dict.language.label} />
           <Suspense>
             <CartButton locale={locale} dict={dict} />
@@ -22,6 +27,14 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
             <AccountMenu locale={locale} dict={dict} />
           </Suspense>
         </div>
+        <nav className="order-3 flex w-full gap-6 sm:order-1 sm:w-auto">
+          <Link href={`/${locale}/shop`} className={navLink}>
+            {dict.nav.shop}
+          </Link>
+          <Link href={`/${locale}#collections`} className={navLink}>
+            {dict.collections.title}
+          </Link>
+        </nav>
       </div>
     </header>
   );
