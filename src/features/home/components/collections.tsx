@@ -16,7 +16,7 @@ export function Collections({
   if (collections.length === 0) return null;
 
   return (
-    <section className="mt-16">
+    <section className="bg-panel rounded-card p-6 md:p-10">
       <h2 className="font-display text-3xl font-bold md:text-4xl">{dict.collections.title}</h2>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {collections.map((collection) => {

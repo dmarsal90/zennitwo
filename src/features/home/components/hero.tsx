@@ -7,7 +7,7 @@ import { HeroReveal } from './hero-reveal';
 export function Hero({ locale, dict, image }: { locale: Locale; dict: Dictionary; image: string | null }) {
   return (
     <section className="rounded-card grid overflow-hidden md:grid-cols-[55fr_45fr]">
-      <HeroReveal className="bg-surface max-w-3xl px-6 py-16 md:px-12 md:py-24">
+      <HeroReveal className="bg-panel max-w-3xl px-6 py-16 md:px-12 md:py-24">
         <p
           data-reveal
           data-reveal-fade
