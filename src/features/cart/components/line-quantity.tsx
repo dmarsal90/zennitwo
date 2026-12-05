@@ -30,7 +30,7 @@ export function LineQuantity({
     <form action={action} className="space-y-1">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="key" value={itemKey} />
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <button
           type="submit"
           name="quantity"
