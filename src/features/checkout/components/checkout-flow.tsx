@@ -216,7 +216,7 @@ function Flow({
         {!locked && (
           <Link
             href={`/${locale}/cart`}
-            className="text-muted hover:text-foreground block text-center text-sm underline"
+            className="text-muted hover:text-foreground block py-1 text-center text-sm underline"
           >
             {copy.edit_cart}
           </Link>

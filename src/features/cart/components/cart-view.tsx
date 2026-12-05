@@ -135,7 +135,7 @@ export function CartView({
         </Link>
         <Link
           href={`/${locale}/shop`}
-          className="text-muted hover:text-foreground block text-center text-sm underline"
+          className="text-muted hover:text-foreground block py-1 text-center text-sm underline"
         >
           {copy.continue_shopping}
         </Link>
