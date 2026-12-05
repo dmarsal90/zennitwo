@@ -44,7 +44,7 @@ export function CartView({
 
   return (
     <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
-      <ul className="divide-border divide-y">
+      <ul className="divide-border min-w-0 divide-y">
         {cart.items.map((item) => {
           const image = item.product.images.find((i) => i.url);
           const options = Object.values(item.variant?.attributes ?? {}).join(' · ');
