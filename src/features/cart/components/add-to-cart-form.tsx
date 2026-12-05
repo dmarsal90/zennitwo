@@ -31,7 +31,7 @@ export function AddToCartForm({ productId, variantId, canAdd, locale, copy }: Ad
         {canAdd ? copy.add : copy.pick}
       </button>
       <div aria-live="polite" className="min-h-5 text-sm">
-        {error && <p className="text-sale">{error}</p>}
+        {error && <p className="text-accent-foreground font-semibold">{error}</p>}
         {state.ok && !error && (
           <p>
             {copy.added}{' '}

@@ -52,7 +52,7 @@ export function CancelOrder({
             <button
               type="submit"
               disabled={pending}
-              className="bg-sale rounded-full px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              className="bg-sale text-accent-foreground rounded-full px-5 py-2 text-sm font-semibold disabled:opacity-60"
             >
               {copy.cancel_yes}
             </button>

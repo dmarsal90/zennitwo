@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { lang } from 'next/root-params';
 import { notFound } from 'next/navigation';
-import { getCollections, getFeaturedBrands, getHeroImage } from '@/features/catalog';
-import { BrandMarquee, Collections, Hero } from '@/features/home';
+import { getCollections, getHeroImage } from '@/features/catalog';
+import { Collections, Hero } from '@/features/home';
 import { JsonLd } from '@/components/json-ld';
 import { defaultLocale, hasLocale, locales } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -45,9 +45,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const locale = await lang();
   if (!hasLocale(locale)) notFound();
-  const [dict, brands, collections, heroImage] = await Promise.all([
+  const [dict, collections, heroImage] = await Promise.all([
     getDictionary(locale),
-    getFeaturedBrands(),
     getCollections(),
     getHeroImage(),
   ]);
@@ -74,7 +73,6 @@ export default async function HomePage() {
         }}
       />
       <Hero locale={locale} dict={dict} image={heroImage} />
-      <BrandMarquee brands={brands} label={dict.brands.title} locale={locale} />
       <Collections collections={collections} locale={locale} dict={dict} />
     </>
   );

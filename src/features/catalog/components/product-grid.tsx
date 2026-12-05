@@ -37,7 +37,7 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
               </span>
             )}
             {onSale && (
-              <span className="bg-sale absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold text-white">
+              <span className="bg-sale text-accent-foreground absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold">
                 {dict.shop.sale}
               </span>
             )}

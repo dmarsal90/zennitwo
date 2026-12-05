@@ -2,7 +2,7 @@ import { cacheLife } from 'next/cache';
 import { z } from 'zod';
 import { createApiClient } from '@/lib/api/client';
 import { env } from '@/lib/env';
-import { bannerSchema, brandSchema, collectionSchema, type Brand, type Collection } from '../domain/schemas';
+import { bannerSchema, collectionSchema, type Collection } from '../domain/schemas';
 
 const api = createApiClient(new URL('/api/', env.NEXT_PUBLIC_API_URL).href);
 
@@ -15,12 +15,6 @@ async function list<S extends z.ZodType>(path: string, item: S): Promise<z.infer
     console.error(error);
     return [];
   }
-}
-
-export async function getFeaturedBrands(): Promise<Brand[]> {
-  'use cache';
-  cacheLife('minutes');
-  return list('brands/featured', brandSchema);
 }
 
 export async function getCollections(): Promise<Collection[]> {
