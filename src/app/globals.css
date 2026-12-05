@@ -1,12 +1,13 @@
 @import 'tailwindcss';
 
-/* Single theme built on the reference cyan (#01BDFB): the page is cyan, panels are deep blue, type is white. */
+/* Single theme built on the reference cyan (#01BDFB): the page is the cyan frame, every block of text sits on a deep blue panel in white type. */
 :root {
   --background: #01bdfb;
-  --surface: #06205a;
+  --panel: #06205a;
+  --surface: #0b2f7a;
   --foreground: #ffffff;
   --muted: #d6f3ff;
-  --border: #2456b8;
+  --border: #5b8fe8;
   --accent: #ffffff;
   --accent-foreground: #06205a;
   --accent-ink: #ffffff;
@@ -16,6 +17,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-panel: var(--panel);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -38,6 +40,12 @@
 
 html {
   scrollbar-color: var(--accent) var(--background);
+}
+
+/* The home page lays out its own panels on the cyan; every other page sits in one panel. */
+.panel-main:has(> .home-root) {
+  background: transparent;
+  padding: 0;
 }
 
 body {

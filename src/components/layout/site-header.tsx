@@ -8,7 +8,7 @@ import type { Dictionary } from '@/i18n/get-dictionary';
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <header className="border-border bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
+    <header className="border-border bg-panel sticky top-0 z-40 border-b">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2 sm:gap-x-4 sm:px-4">
         <Link href={`/${locale}`} className="font-display text-lg font-bold sm:text-xl">
           {dict.meta.title}

@@ -72,8 +72,10 @@ export default async function HomePage() {
           ],
         }}
       />
-      <Hero locale={locale} dict={dict} image={heroImage} />
-      <Collections collections={collections} locale={locale} dict={dict} />
+      <div className="home-root space-y-4">
+        <Hero locale={locale} dict={dict} image={heroImage} />
+        <Collections collections={collections} locale={locale} dict={dict} />
+      </div>
     </>
   );
 }
