@@ -6,7 +6,8 @@
   "nav": {
     "home": "Accueil",
     "shop": "Boutique",
-    "cart": "Panier"
+    "cart": "Panier",
+    "skip": "Aller au contenu"
   },
   "language": {
     "label": "Langue"

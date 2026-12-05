@@ -6,7 +6,8 @@
   "nav": {
     "home": "Home",
     "shop": "Negozio",
-    "cart": "Carrello"
+    "cart": "Carrello",
+    "skip": "Salta al contenuto"
   },
   "language": {
     "label": "Lingua"

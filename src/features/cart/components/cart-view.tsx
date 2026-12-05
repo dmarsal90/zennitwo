@@ -75,7 +75,7 @@ export function CartView({
                   <div className="min-w-0">
                     <Link
                       href={`/${locale}/shop/${item.product.slug}`}
-                      className="font-medium hover:underline"
+                      className="inline-block py-1 font-medium hover:underline"
                     >
                       {item.product.name}
                     </Link>
