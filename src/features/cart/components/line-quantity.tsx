@@ -59,7 +59,7 @@ export function LineQuantity({
           name="quantity"
           value={0}
           disabled={pending}
-          className="text-muted hover:text-foreground ml-2 text-sm underline"
+          className="text-muted hover:text-foreground ml-2 py-1 text-sm underline"
         >
           {copy.remove}
         </button>

@@ -35,7 +35,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
       {/* Extensions (password managers and the like) add attributes to <body> before React hydrates. */}
       <body className="min-h-dvh" suppressHydrationWarning>
         <SiteHeader locale={locale} dict={dict} />
-        <main className="panel-main bg-panel rounded-card mx-2 my-4 max-w-7xl p-5 sm:mx-4 md:p-8 xl:mx-auto">
+        <main className="panel-main bg-panel rounded-card mx-2 my-4 max-w-7xl p-4 sm:mx-4 sm:p-5 md:p-8 xl:mx-auto">
           {children}
         </main>
         <SiteFooter dict={dict} />
