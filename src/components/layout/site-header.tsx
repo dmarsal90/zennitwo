@@ -10,7 +10,7 @@ const navLink = 'inline-flex min-h-11 items-center text-sm font-semibold hover:u
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <header className="border-border bg-background sticky top-0 z-40 border-b">
+    <header className="border-border bg-background z-40 border-b sm:sticky sm:top-0">
       <div className="mx-auto flex max-w-[100rem] flex-wrap items-center justify-between gap-x-4 px-4 sm:grid sm:min-h-20 sm:grid-cols-[1fr_auto_1fr] sm:px-6 lg:px-8">
         <Link
           href={`/${locale}`}
