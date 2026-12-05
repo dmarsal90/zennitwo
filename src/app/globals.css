@@ -1,17 +1,18 @@
 @import 'tailwindcss';
 
-/* Single theme built on the reference cyan (#01BDFB): the page is the cyan frame, every block of text sits on a deep blue panel in white type. */
+/* Single theme built on the reference cyan (#01BDFB): the page is the cyan frame, every block of text sits on a deep blue panel in white type.
+   Palette from the design pack (Color-System.md): deep #005675, hover #003B52, soft #EAF9FF, border #A6E7FF. */
 :root {
   --background: #01bdfb;
-  --panel: #06205a;
-  --surface: #0b2f7a;
+  --panel: #005675;
+  --surface: #003b52;
   --foreground: #ffffff;
-  --muted: #d6f3ff;
-  --border: #5b8fe8;
+  --muted: #eaf9ff;
+  --border: #a6e7ff;
   --accent: #ffffff;
-  --accent-foreground: #06205a;
+  --accent-foreground: #005675;
   --accent-ink: #ffffff;
-  --sale: #ff8a7a;
+  --sale: #ffb4a8;
   color-scheme: dark;
 }
 
@@ -29,7 +30,7 @@
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
   --radius-card: 1.5rem;
-  --radius-panel: 1rem;
+  --radius-panel: 1.25rem;
   --radius-control: 0.75rem;
 }
 

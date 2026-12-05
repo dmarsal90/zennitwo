@@ -18,7 +18,7 @@ function useCardStyle() {
       const css = getComputedStyle(document.documentElement);
       return `${css.getPropertyValue('--foreground').trim()}|${css.getPropertyValue('--muted').trim()}`;
     },
-    () => '#ffffff|#d6f3ff',
+    () => '#ffffff|#eaf9ff',
   );
 }
 
