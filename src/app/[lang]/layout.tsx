@@ -34,8 +34,20 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
     <html lang={locale} className={`${heading.variable} ${body.variable}`}>
       {/* Extensions (password managers and the like) add attributes to <body> before React hydrates. */}
       <body className="min-h-dvh" suppressHydrationWarning>
+        <a
+          href="#main"
+          className="bg-accent text-accent-foreground rounded-control sr-only z-50 font-semibold focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-4 focus:py-3"
+        >
+          {dict.nav.skip}
+        </a>
         <SiteHeader locale={locale} dict={dict} />
-        <main className="mx-auto max-w-[100rem] px-4 py-6 sm:px-6 md:py-10 lg:px-8">{children}</main>
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto max-w-[100rem] px-4 py-6 focus:outline-none sm:px-6 md:py-10 lg:px-8"
+        >
+          {children}
+        </main>
         <SiteFooter dict={dict} />
       </body>
     </html>
