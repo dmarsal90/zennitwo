@@ -18,7 +18,7 @@
   },
   "hero": {
     "title": "Made for the streets.",
-    "cta": "Shop the collection",
+    "cta": "Shop the drop",
     "pause": "Pause video",
     "play": "Play video"
   },
@@ -326,6 +326,7 @@
     "err_provider": "We couldn't reach the payment provider. Try again later."
   },
   "home": {
-    "latest": "Latest drop"
+    "latest": "Latest drop",
+    "view_all": "View all"
   }
 }

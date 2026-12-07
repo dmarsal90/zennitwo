@@ -6,7 +6,7 @@ export function ResultsSkeleton() {
     >
       {Array.from({ length: 8 }, (_, i) => (
         <li key={i} className="animate-pulse space-y-3">
-          <div className="bg-surface aspect-square" />
+          <div className="bg-surface rounded-card aspect-square" />
           <div className="bg-surface h-3 w-1/3 rounded-full" />
           <div className="bg-surface h-4 w-2/3 rounded-full" />
         </li>

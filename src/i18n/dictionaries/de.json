@@ -18,7 +18,7 @@
   },
   "hero": {
     "title": "Gemacht für die Straße.",
-    "cta": "Zur Kollektion",
+    "cta": "Zum Drop",
     "pause": "Video pausieren",
     "play": "Video abspielen"
   },
@@ -326,6 +326,7 @@
     "err_provider": "Wir konnten den Zahlungsanbieter nicht erreichen. Versuche es später erneut."
   },
   "home": {
-    "latest": "Neuester Drop"
+    "latest": "Neuester Drop",
+    "view_all": "Alle ansehen"
   }
 }

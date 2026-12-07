@@ -18,7 +18,7 @@
   },
   "hero": {
     "title": "Feito para a rua.",
-    "cta": "Ver a coleção",
+    "cta": "Ver o lançamento",
     "pause": "Pausar vídeo",
     "play": "Reproduzir vídeo"
   },
@@ -326,6 +326,7 @@
     "err_provider": "Não conseguimos contactar o fornecedor de pagamentos. Tenta mais tarde."
   },
   "home": {
-    "latest": "Último lançamento"
+    "latest": "Último lançamento",
+    "view_all": "Ver tudo"
   }
 }

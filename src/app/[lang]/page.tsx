@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { lang } from 'next/root-params';
 import { notFound } from 'next/navigation';
 import { getCollections, getProductPage, ProductGrid } from '@/features/catalog';
@@ -76,12 +77,32 @@ export default async function HomePage() {
         <Hero locale={locale} dict={dict} />
         {latest && latest.data.length > 0 && (
           <section aria-labelledby="latest-drop">
-            <h2
-              id="latest-drop"
-              className="font-display tracking-display mb-6 text-3xl font-extrabold md:mb-8 md:text-5xl"
-            >
-              {dict.home.latest}
-            </h2>
+            <div className="mb-6 flex items-end justify-between gap-4 md:mb-8">
+              <h2
+                id="latest-drop"
+                className="font-display tracking-display text-3xl font-extrabold md:text-5xl"
+              >
+                {dict.home.latest}
+              </h2>
+              <Link
+                href={`/${locale}/shop`}
+                className="font-display rounded-control inline-flex min-h-11 shrink-0 items-center gap-2 font-bold underline-offset-4 hover:underline"
+              >
+                {dict.home.view_all}
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                  className="size-5"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+            </div>
             <ProductGrid products={latest.data.slice(0, 4)} locale={locale} dict={dict} />
           </section>
         )}
