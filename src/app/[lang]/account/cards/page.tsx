@@ -82,7 +82,7 @@ async function CardsContent({ locale }: { locale: Locale }) {
         </ul>
       )}
       <details>
-        <summary className="cursor-pointer py-1 text-sm font-medium">{checkout.card_add}</summary>
+        <summary className="cursor-pointer py-3 text-sm font-medium">{checkout.card_add}</summary>
         <CardAdder publishableKey={env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY} locale={locale} copy={checkout} />
       </details>
     </div>

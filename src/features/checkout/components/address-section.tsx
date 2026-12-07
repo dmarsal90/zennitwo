@@ -210,7 +210,7 @@ export function AddressSection({
       )}
       {!disabled && (
         <details className="mt-3" open={addresses.length === 0}>
-          <summary className="cursor-pointer py-1 text-sm font-medium">{copy.add_address}</summary>
+          <summary className="cursor-pointer py-3 text-sm font-medium">{copy.add_address}</summary>
           <NewAddressForm type={type} locale={locale} copy={copy} onAdded={onSelect} />
         </details>
       )}
