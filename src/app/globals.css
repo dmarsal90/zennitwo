@@ -57,6 +57,8 @@
 
 html {
   scrollbar-color: var(--deep) var(--background);
+  /* Reserve the scrollbar so streamed content on tall pages does not shift the header sideways. */
+  scrollbar-gutter: stable;
 }
 
 body {
