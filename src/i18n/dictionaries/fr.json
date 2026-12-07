@@ -75,7 +75,27 @@
     "verified": "Achat vérifié",
     "rating": "{rating} étoiles sur 5",
     "related": "Vous aimerez aussi",
-    "details": "Détails"
+    "details": "Détails",
+    "review_form": {
+      "title": "Écrire un avis",
+      "rating": "Votre note",
+      "rating_option": "{n} sur 5 étoiles",
+      "title_label": "Titre (facultatif)",
+      "comment_label": "Votre avis (facultatif)",
+      "submit": "Envoyer l'avis",
+      "sending": "Envoi…",
+      "sent": "Merci ! Votre avis apparaîtra une fois approuvé.",
+      "login": "Connectez-vous pour laisser un avis.",
+      "login_cta": "Se connecter",
+      "errors": {
+        "rating": "Choisissez une note.",
+        "too_long": "Le texte est trop long.",
+        "already_reviewed": "Vous avez déjà donné votre avis sur ce produit.",
+        "throttled": "Trop de tentatives. Réessayez dans une minute.",
+        "not_logged_in": "Votre session a expiré. Reconnectez-vous.",
+        "generic": "Impossible d'envoyer votre avis. Réessayez."
+      }
+    }
   },
   "auth": {
     "menu": {

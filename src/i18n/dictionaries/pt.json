@@ -75,7 +75,27 @@
     "verified": "Compra verificada",
     "rating": "{rating} de 5 estrelas",
     "related": "Também te pode interessar",
-    "details": "Detalhes"
+    "details": "Detalhes",
+    "review_form": {
+      "title": "Escrever uma avaliação",
+      "rating": "A tua classificação",
+      "rating_option": "{n} de 5 estrelas",
+      "title_label": "Título (opcional)",
+      "comment_label": "O teu comentário (opcional)",
+      "submit": "Enviar avaliação",
+      "sending": "A enviar…",
+      "sent": "Obrigado! A tua avaliação aparecerá depois de aprovada.",
+      "login": "Inicia sessão para deixar uma avaliação.",
+      "login_cta": "Iniciar sessão",
+      "errors": {
+        "rating": "Escolhe uma classificação.",
+        "too_long": "O texto é demasiado longo.",
+        "already_reviewed": "Já avaliaste este produto.",
+        "throttled": "Demasiadas tentativas. Tenta novamente dentro de um minuto.",
+        "not_logged_in": "A tua sessão expirou. Inicia sessão novamente.",
+        "generic": "Não foi possível enviar a tua avaliação. Tenta novamente."
+      }
+    }
   },
   "auth": {
     "menu": {

@@ -28,6 +28,7 @@ export { SortLinks } from './components/sort-links';
 export { ProductGallery } from './components/product-gallery';
 export { Price } from './components/price';
 export { ReviewsList } from './components/reviews-list';
+export { ReviewFormSection } from './components/review-form-section';
 export { VariantPicker } from './components/variant-picker';
 export { ResultsFrame, ShopNavigation } from './components/shop-navigation';
 export { ResultsSkeleton } from './components/results-skeleton';
