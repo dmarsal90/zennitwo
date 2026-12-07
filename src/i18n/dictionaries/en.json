@@ -6,7 +6,7 @@
   "nav": {
     "home": "Home",
     "shop": "Shop",
-    "cart": "Cart",
+    "cart": "Bag",
     "skip": "Skip to content",
     "menu": "Menu"
   },
@@ -74,7 +74,7 @@
     "no_reviews": "No reviews yet.",
     "verified": "Verified purchase",
     "rating": "{rating} out of 5 stars",
-    "related": "You may also like",
+    "related": "Related pieces",
     "details": "Details",
     "review_form": {
       "title": "Write a review",
@@ -95,7 +95,8 @@
         "not_logged_in": "Your session has expired. Sign in again.",
         "generic": "We couldn't send your review. Try again."
       }
-    }
+    },
+    "show_photo": "Show photo {n} of {total}"
   },
   "auth": {
     "menu": {
@@ -178,14 +179,14 @@
     }
   },
   "cart": {
-    "title": "Your cart",
-    "open": "Cart",
-    "empty": "Your cart is empty.",
+    "title": "Your bag",
+    "open": "Bag",
+    "empty": "Your bag is empty.",
     "empty_cta": "Start shopping",
     "continue_shopping": "Continue shopping",
-    "add": "Add to cart",
-    "added": "Added to your cart.",
-    "view": "View cart",
+    "add": "Add to bag",
+    "added": "Added to your bag.",
+    "view": "View bag",
     "remove": "Remove",
     "qty_dec": "Decrease quantity of {name}",
     "qty_inc": "Increase quantity of {name}",
@@ -202,8 +203,8 @@
     "err_throttled": "Too many attempts. Try again in a minute.",
     "err_generic": "Something went wrong. Please try again.",
     "pick": "Choose your options first",
-    "open_count_one": "Cart, {count} item",
-    "open_count_other": "Cart, {count} items"
+    "open_count_one": "Bag, {count} item",
+    "open_count_other": "Bag, {count} items"
   },
   "checkout": {
     "title": "Checkout",
@@ -252,16 +253,16 @@
     "retry": "Try the payment again",
     "incomplete": "Choose a shipping address and a card to continue.",
     "locked": "Your order is created. Finish the payment to complete it.",
-    "edit_cart": "Edit cart",
+    "edit_cart": "Edit bag",
     "verify_title": "Verify your email first",
     "verify_text": "We need a verified email before you can place an order. Check your inbox or send the link again.",
     "err_session": "Your session expired. Please sign in again.",
     "err_unverified": "Verify your email to place orders.",
     "err_throttled": "Too many attempts. Try again in a minute.",
-    "err_stock": "Some items no longer have enough stock. Review your cart.",
+    "err_stock": "Some items no longer have enough stock. Review your bag.",
     "err_coupon": "That discount code can't be used.",
-    "err_unavailable": "We couldn't process that. Check your details and cart.",
-    "err_empty": "Your cart is empty.",
+    "err_unavailable": "We couldn't process that. Check your details and bag.",
+    "err_empty": "Your bag is empty.",
     "err_generic": "Something went wrong. Please try again.",
     "err_invalid_coupon": "That code is invalid or expired.",
     "err_required": "This field is required.",
@@ -273,7 +274,7 @@
     "confirming_help": "This usually takes a few seconds. You can leave this page; we'll email you.",
     "paid": "Payment received.",
     "failed": "The payment did not go through.",
-    "failed_help": "Your cart is still saved. You can try again.",
+    "failed_help": "Your bag is still saved. You can try again.",
     "back_checkout": "Back to checkout",
     "continue_shopping": "Continue shopping",
     "items": "Items",

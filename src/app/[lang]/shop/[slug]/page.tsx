@@ -61,7 +61,7 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
   ];
 
   return (
-    <>
+    <div className="mx-auto max-w-[90rem]">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -76,10 +76,10 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
           ],
         }}
       />
-      <nav aria-label={dict.product.breadcrumb} className="text-muted mb-6 text-sm">
+      <nav aria-label={dict.product.breadcrumb} className="mb-6 text-sm">
         <ol className="flex flex-wrap gap-2">
           <li>
-            <Link href={`/${locale}/shop`} className="hover:text-foreground underline">
+            <Link href={`/${locale}/shop`} className="underline underline-offset-4 hover:no-underline">
               {dict.shop.title}
             </Link>
           </li>
@@ -88,7 +88,7 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
               <span aria-hidden>/ </span>
               <Link
                 href={`/${locale}/shop?category=${product.category.slug}`}
-                className="hover:text-foreground underline"
+                className="underline underline-offset-4 hover:no-underline"
               >
                 {product.category.name}
               </Link>
@@ -101,20 +101,22 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
         </ol>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
+      <div className="grid gap-[clamp(1.5rem,3vw,2.5rem)] lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <ProductGallery product={product} dict={dict} />
-        <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+        <div className="bg-surface rounded-panel space-y-6 p-[clamp(1rem,2.5vw,2rem)] lg:sticky lg:top-24 lg:self-start">
           <header className="space-y-2">
             {product.brand && (
               <Link
                 href={`/${locale}/shop?brand=${product.brand.slug}`}
-                className="text-muted text-xs tracking-wide uppercase hover:underline"
+                className="text-sm tracking-wide uppercase hover:underline"
               >
                 {product.brand.name}
               </Link>
             )}
-            <h1 className="font-display tracking-display text-4xl font-extrabold">{product.name}</h1>
-            {product.short_description && <p className="text-muted">{product.short_description}</p>}
+            <h1 className="font-display tracking-display text-2xl leading-[1.1] font-extrabold uppercase md:text-4xl">
+              {product.name}
+            </h1>
+            {product.short_description && <p>{product.short_description}</p>}
           </header>
 
           <VariantPicker
@@ -129,12 +131,24 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
           />
 
           {product.description && (
-            <section aria-labelledby="details-title">
-              <h2 id="details-title" className="font-display tracking-display font-extrabold">
+            <details className="group border-border border-y">
+              <summary className="font-display flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                 {dict.product.details}
-              </h2>
-              <p className="mt-2 whitespace-pre-line">{product.description}</p>
-            </section>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden
+                  className="size-5 shrink-0"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" className="group-open:hidden" />
+                </svg>
+              </summary>
+              <p className="pt-1 pb-4 whitespace-pre-line">{product.description}</p>
+            </details>
           )}
         </div>
       </div>
@@ -148,13 +162,33 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="mt-16">
-          <h2 id="related-title" className="font-display tracking-display mb-6 text-3xl font-extrabold">
-            {dict.product.related}
-          </h2>
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 id="related-title" className="font-display tracking-display text-3xl font-extrabold">
+              {dict.product.related}
+            </h2>
+            <Link
+              href={`/${locale}/shop`}
+              className="font-display rounded-control inline-flex min-h-11 shrink-0 items-center gap-2 font-bold underline-offset-4 hover:underline"
+            >
+              {dict.home.view_all}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="size-5"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </div>
           <ProductGrid products={related} locale={locale} dict={dict} />
         </section>
       )}
-    </>
+    </div>
   );
 }
 

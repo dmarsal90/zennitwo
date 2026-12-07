@@ -95,7 +95,8 @@
         "not_logged_in": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
         "generic": "Deine Bewertung konnte nicht gesendet werden. Versuche es erneut."
       }
-    }
+    },
+    "show_photo": "Foto {n} von {total} anzeigen"
   },
   "auth": {
     "menu": {

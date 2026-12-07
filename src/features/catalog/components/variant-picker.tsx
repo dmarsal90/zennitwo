@@ -56,11 +56,12 @@ export function VariantPicker({
         amount={selected?.price ?? price}
         compareAt={selected ? selected.compare_at_price : compareAt}
         locale={locale}
+        large
       />
 
       {groups.map((group) => (
         <fieldset key={group.slug} className="space-y-2">
-          <legend className="text-sm font-medium">{group.name}</legend>
+          <legend className="text-sm font-semibold">{group.name}</legend>
           <div className="flex flex-wrap gap-2">
             {group.values.map((value) => {
               const available = isOptionAvailable(variants, selection, group.slug, value.slug);
@@ -75,7 +76,19 @@ export function VariantPicker({
                     onChange={() => setSelection({ ...selection, [group.slug]: value.slug })}
                     className="peer sr-only"
                   />
-                  <span className="border-border peer-checked:bg-accent peer-checked:text-accent-foreground peer-checked:border-foreground peer-focus-visible:outline-accent-ink peer-disabled:text-muted flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-disabled:cursor-not-allowed peer-disabled:line-through">
+                  <span className="border-foreground peer-checked:bg-accent peer-focus-visible:outline-foreground rounded-control flex min-h-11 min-w-14 cursor-pointer items-center justify-center gap-2 border-2 px-4 font-bold peer-checked:shadow-[0_0_0_3px_var(--surface),0_0_0_5px_#fff] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-disabled:cursor-not-allowed peer-disabled:line-through peer-disabled:opacity-80">
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="hidden size-4 [.peer:checked+span_&]:block"
+                    >
+                      <path d="m5 12 5 5 9-10" />
+                    </svg>
                     {value.swatch && (
                       <span
                         aria-hidden
@@ -84,6 +97,7 @@ export function VariantPicker({
                       />
                     )}
                     {value.label}
+                    {!available && <span className="sr-only">, {dict.product.out_of_stock}</span>}
                   </span>
                 </label>
               );
@@ -92,6 +106,10 @@ export function VariantPicker({
         </fieldset>
       ))}
 
+      <p role="status" className="text-sm">
+        {status}
+      </p>
+
       <AddToCart
         productId={productId}
         variantId={selected?.id}
@@ -99,10 +117,6 @@ export function VariantPicker({
         locale={locale}
         copy={dict.cart}
       />
-
-      <p role="status" className={selected && isInStock(selected) ? 'text-sm' : 'text-muted text-sm'}>
-        {status}
-      </p>
     </div>
   );
 }

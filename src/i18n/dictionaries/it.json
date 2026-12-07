@@ -95,7 +95,8 @@
         "not_logged_in": "La sessione è scaduta. Accedi di nuovo.",
         "generic": "Non siamo riusciti a inviare la recensione. Riprova."
       }
-    }
+    },
+    "show_photo": "Mostra foto {n} di {total}"
   },
   "auth": {
     "menu": {

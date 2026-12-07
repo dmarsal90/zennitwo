@@ -95,7 +95,8 @@
         "not_logged_in": "A tua sessão expirou. Inicia sessão novamente.",
         "generic": "Não foi possível enviar a tua avaliação. Tenta novamente."
       }
-    }
+    },
+    "show_photo": "Mostrar foto {n} de {total}"
   },
   "auth": {
     "menu": {
