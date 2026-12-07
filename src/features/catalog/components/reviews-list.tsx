@@ -29,7 +29,7 @@ export function ReviewsList({
 
   return (
     <section aria-labelledby="reviews-title" className="mt-16">
-      <h2 id="reviews-title" className="font-display text-3xl font-bold">
+      <h2 id="reviews-title" className="font-display tracking-display text-3xl font-extrabold">
         {dict.product.reviews}
       </h2>
       {reviews.length === 0 ? (

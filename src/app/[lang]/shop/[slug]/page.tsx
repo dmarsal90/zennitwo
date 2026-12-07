@@ -112,7 +112,7 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
                 {product.brand.name}
               </Link>
             )}
-            <h1 className="font-display text-4xl font-bold">{product.name}</h1>
+            <h1 className="font-display tracking-display text-4xl font-extrabold">{product.name}</h1>
             {product.short_description && <p className="text-muted">{product.short_description}</p>}
           </header>
 
@@ -129,7 +129,7 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
 
           {product.description && (
             <section aria-labelledby="details-title">
-              <h2 id="details-title" className="font-display font-bold">
+              <h2 id="details-title" className="font-display tracking-display font-extrabold">
                 {dict.product.details}
               </h2>
               <p className="mt-2 whitespace-pre-line">{product.description}</p>
@@ -142,7 +142,7 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="mt-16">
-          <h2 id="related-title" className="font-display mb-6 text-3xl font-bold">
+          <h2 id="related-title" className="font-display tracking-display mb-6 text-3xl font-extrabold">
             {dict.product.related}
           </h2>
           <ProductGrid products={related} locale={locale} dict={dict} />

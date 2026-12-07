@@ -41,7 +41,9 @@ export default async function CartPage() {
 
   return (
     <>
-      <h1 className="font-display mb-6 text-4xl font-bold">{dict.cart.title}</h1>
+      <h1 className="font-display tracking-display mb-6 text-3xl font-extrabold md:text-5xl">
+        {dict.cart.title}
+      </h1>
       <Suspense fallback={<p className="text-muted">…</p>}>
         <CartContent locale={locale} />
       </Suspense>

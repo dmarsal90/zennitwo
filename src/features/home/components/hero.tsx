@@ -19,7 +19,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       />
       <HeroVideo playLabel={dict.hero.play} pauseLabel={dict.hero.pause} />
       <HeroReveal className="relative flex h-full max-w-2xl flex-col items-start justify-center px-6 md:px-12">
-        <h1 data-reveal className="font-display text-4xl leading-[1.1] font-bold sm:text-5xl lg:text-6xl">
+        <h1
+          data-reveal
+          className="font-display tracking-display text-4xl leading-[1.1] font-extrabold sm:text-5xl lg:text-6xl"
+        >
           {dict.hero.title}
         </h1>
         <Link

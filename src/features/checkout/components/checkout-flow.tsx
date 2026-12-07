@@ -107,7 +107,7 @@ function Flow({
     <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
       <div className="space-y-6">
         <section aria-labelledby="ship-title" className={section}>
-          <h2 id="ship-title" className="font-display text-2xl font-bold">
+          <h2 id="ship-title" className="font-display tracking-display text-2xl font-extrabold">
             {copy.shipping_title}
           </h2>
           <AddressSection
@@ -122,7 +122,7 @@ function Flow({
         </section>
 
         <section aria-labelledby="bill-title" className={section}>
-          <h2 id="bill-title" className="font-display text-2xl font-bold">
+          <h2 id="bill-title" className="font-display tracking-display text-2xl font-extrabold">
             {copy.billing_title}
           </h2>
           <label className="flex items-center gap-2 text-sm">
@@ -149,7 +149,7 @@ function Flow({
         </section>
 
         <section aria-labelledby="pay-title" className={section}>
-          <h2 id="pay-title" className="font-display text-2xl font-bold">
+          <h2 id="pay-title" className="font-display tracking-display text-2xl font-extrabold">
             {copy.payment_title}
           </h2>
           <CardSection
@@ -163,7 +163,7 @@ function Flow({
       </div>
 
       <aside aria-labelledby="sum-title" className={`${section} h-fit lg:sticky lg:top-24`}>
-        <h2 id="sum-title" className="font-display text-2xl font-bold">
+        <h2 id="sum-title" className="font-display tracking-display text-2xl font-extrabold">
           {copy.summary_title}
         </h2>
         <ul className="divide-border divide-y text-sm">

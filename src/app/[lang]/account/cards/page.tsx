@@ -96,7 +96,9 @@ export default async function CardsPage() {
 
   return (
     <section className="space-y-6">
-      <h1 className="font-display text-4xl font-bold">{dict.myAccount.cards_title}</h1>
+      <h1 className="font-display tracking-display text-3xl font-extrabold md:text-5xl">
+        {dict.myAccount.cards_title}
+      </h1>
       <Suspense fallback={<p className="text-muted">…</p>}>
         <CardsContent locale={locale} />
       </Suspense>

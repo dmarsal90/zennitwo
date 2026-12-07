@@ -5,10 +5,10 @@ import type { FilterOptions, Taxonomy } from '../domain/schemas';
 import { FiltersLive } from './filters-live';
 
 const control =
-  'border-border bg-background rounded-xl hover:border-foreground/40 focus:border-accent-ink w-full border px-3 py-2.5 text-sm transition-colors';
+  'border-border bg-deep rounded-xl hover:border-foreground/40 focus:border-accent-ink w-full border px-3 py-2.5 text-sm transition-colors';
 const labelClass = 'text-muted block text-xs font-semibold tracking-wide uppercase';
 const chip =
-  'border-border bg-background hover:border-foreground/40 peer-checked:bg-foreground peer-checked:text-accent-foreground peer-checked:border-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-1 text-sm transition-colors select-none';
+  'border-border hover:border-foreground peer-checked:bg-accent peer-checked:text-accent-foreground peer-checked:border-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-1 text-sm transition-colors select-none';
 
 function Select({
   name,
@@ -252,7 +252,7 @@ export function FiltersForm({
                 className={control}
               />
             </label>
-            <label className="border-border bg-background rounded-control hover:border-foreground/40 flex min-h-11 cursor-pointer items-center justify-between gap-3 self-end border px-3 text-sm transition-colors">
+            <label className="border-border bg-deep rounded-control hover:border-foreground/40 flex min-h-11 cursor-pointer items-center justify-between gap-3 self-end border px-3 text-sm transition-colors">
               {s.on_sale}
               <input
                 type="checkbox"
@@ -263,7 +263,7 @@ export function FiltersForm({
               />
               <span
                 aria-hidden
-                className="bg-muted peer-checked:bg-accent-ink peer-focus-visible:outline-accent-ink relative h-6 w-10 shrink-0 rounded-full transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-4"
+                className="bg-deep border-border peer-checked:bg-foreground peer-focus-visible:outline-accent-ink peer-checked:after:bg-deep relative h-6 w-10 shrink-0 rounded-full border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 after:absolute after:top-[3px] after:left-[3px] after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4"
               />
             </label>
           </div>

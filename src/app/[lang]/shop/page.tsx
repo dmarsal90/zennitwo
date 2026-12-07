@@ -97,7 +97,9 @@ export default async function ShopPage({ searchParams }: PageProps<'/[lang]/shop
 
   return (
     <>
-      <h1 className="font-display mb-6 text-4xl font-bold">{dict.shop.title}</h1>
+      <h1 className="font-display tracking-display mb-6 text-3xl font-extrabold md:text-5xl">
+        {dict.shop.title}
+      </h1>
       <Suspense fallback={<ResultsSkeleton />}>
         <Results locale={locale} searchParams={searchParams} />
       </Suspense>

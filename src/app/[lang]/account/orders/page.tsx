@@ -111,7 +111,9 @@ export default async function OrdersPage({ searchParams }: PageProps<'/[lang]/ac
 
   return (
     <section className="space-y-6">
-      <h1 className="font-display text-4xl font-bold">{dict.myAccount.orders_title}</h1>
+      <h1 className="font-display tracking-display text-3xl font-extrabold md:text-5xl">
+        {dict.myAccount.orders_title}
+      </h1>
       <Suspense fallback={<p className="text-muted">…</p>}>
         <OrdersContent locale={locale} searchParams={searchParams} />
       </Suspense>

@@ -19,7 +19,7 @@ export function ProductGallery({ product, dict }: { product: Product; dict: Dict
       {images.map((image, index) => (
         <li
           key={image.id}
-          className="bg-cyan shadow-product relative aspect-square w-[85%] shrink-0 snap-center p-[clamp(10px,2vw,20px)] lg:w-auto first:lg:col-span-2"
+          className="bg-surface shadow-product relative aspect-square w-[85%] shrink-0 snap-center p-[clamp(10px,2vw,20px)] lg:w-auto first:lg:col-span-2"
         >
           {/* shortcut: unoptimized until the image host is known, then add remotePatterns and drop this. */}
           <div className="relative size-full">
