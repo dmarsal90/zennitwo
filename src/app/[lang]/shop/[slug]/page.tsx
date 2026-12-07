@@ -196,8 +196,9 @@ export default async function ProductPage({ params }: Props) {
   const locale = await lang();
   if (!hasLocale(locale)) notFound();
 
+  // min-h-dvh keeps the footer below the fold while the product streams in, so it does not jump.
   return (
-    <Suspense fallback={<p className="text-muted">…</p>}>
+    <Suspense fallback={<p className="text-muted min-h-dvh">…</p>}>
       <ProductDetail locale={locale} params={params} />
     </Suspense>
   );
