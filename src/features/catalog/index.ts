@@ -11,6 +11,7 @@ export {
 export { createProductsApi } from './api/products';
 export { parseFilters, toSearchParams, toUrlParams, GENDERS, SORTS } from './domain/filters';
 export { breadcrumbJsonLd, productJsonLd } from './domain/structured-data';
+export { leadPhotoColor } from './domain/variants';
 export type { Gender, ProductFilters, Sort } from './domain/filters';
 export type {
   Brand,

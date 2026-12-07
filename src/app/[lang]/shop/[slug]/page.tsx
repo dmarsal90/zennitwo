@@ -16,6 +16,7 @@ import {
   breadcrumbJsonLd,
   getProduct,
   getRelatedProducts,
+  leadPhotoColor,
   productJsonLd,
 } from '@/features/catalog';
 import { defaultLocale, hasLocale, locales, type Locale } from '@/i18n/config';
@@ -105,7 +106,7 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
         </ol>
       </nav>
 
-      <ProductSelection variants={product.variants}>
+      <ProductSelection variants={product.variants} leadColor={leadPhotoColor(product.images)}>
         <div className="grid gap-[clamp(1.5rem,3vw,2.5rem)] lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <ProductGallery product={product} dict={dict} />
           <div className="bg-surface rounded-panel space-y-6 p-[clamp(1rem,2.5vw,2rem)] lg:sticky lg:top-24 lg:self-start">
