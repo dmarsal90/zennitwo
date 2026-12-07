@@ -179,7 +179,7 @@ function Flow({
         </ul>
 
         <div>
-          <h3 className="mb-2 text-sm font-medium">{copy.coupon_title}</h3>
+          <h3 className="font-display mb-2 text-sm font-bold">{copy.coupon_title}</h3>
           <CouponBox locale={locale} copy={copy} applied={coupon} disabled={locked} onApplied={setCoupon} />
         </div>
 

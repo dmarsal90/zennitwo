@@ -129,7 +129,7 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
 
           {product.description && (
             <section aria-labelledby="details-title">
-              <h2 id="details-title" className="font-semibold">
+              <h2 id="details-title" className="font-display font-bold">
                 {dict.product.details}
               </h2>
               <p className="mt-2 whitespace-pre-line">{product.description}</p>

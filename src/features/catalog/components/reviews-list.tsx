@@ -44,7 +44,7 @@ export function ReviewsList({
             {reviews.map((review) => (
               <li key={review.id} className="border-border border-b pb-6">
                 <Stars rating={review.rating} dict={dict} />
-                {review.title && <h3 className="mt-1 font-semibold">{review.title}</h3>}
+                {review.title && <h3 className="font-display mt-1 font-bold">{review.title}</h3>}
                 {review.comment && <p className="mt-1">{review.comment}</p>}
                 <p className="text-muted mt-2 text-sm">
                   {[review.author, date.format(new Date(review.created_at))].filter(Boolean).join(' · ')}
