@@ -76,7 +76,7 @@ export default async function HomePage() {
         <Hero locale={locale} dict={dict} />
         {latest && latest.data.length > 0 && (
           <section aria-labelledby="latest-drop">
-            <h2 id="latest-drop" className="font-display mb-6 text-3xl font-extrabold md:mb-8 md:text-5xl">
+            <h2 id="latest-drop" className="font-display mb-6 text-3xl font-bold md:mb-8 md:text-5xl">
               {dict.home.latest}
             </h2>
             <ProductGrid products={latest.data.slice(0, 4)} locale={locale} dict={dict} />

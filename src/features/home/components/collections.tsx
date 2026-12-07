@@ -17,7 +17,7 @@ export function Collections({
 
   return (
     <section id="collections" className="scroll-mt-24">
-      <h2 className="font-display text-3xl font-extrabold md:text-5xl">{dict.collections.title}</h2>
+      <h2 className="font-display text-3xl font-bold md:text-5xl">{dict.collections.title}</h2>
       <ul className="mt-6 grid gap-x-3.5 gap-y-8 sm:grid-cols-2 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-6">
         {collections.map((collection) => (
           <li key={collection.id}>
