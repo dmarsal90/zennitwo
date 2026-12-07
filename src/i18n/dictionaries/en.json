@@ -75,7 +75,27 @@
     "verified": "Verified purchase",
     "rating": "{rating} out of 5 stars",
     "related": "You may also like",
-    "details": "Details"
+    "details": "Details",
+    "review_form": {
+      "title": "Write a review",
+      "rating": "Your rating",
+      "rating_option": "{n} out of 5 stars",
+      "title_label": "Title (optional)",
+      "comment_label": "Your review (optional)",
+      "submit": "Send review",
+      "sending": "Sending…",
+      "sent": "Thanks! Your review will appear once it has been approved.",
+      "login": "Sign in to leave a review.",
+      "login_cta": "Sign in",
+      "errors": {
+        "rating": "Choose a rating.",
+        "too_long": "That is too long.",
+        "already_reviewed": "You have already reviewed this product.",
+        "throttled": "Too many attempts. Try again in a minute.",
+        "not_logged_in": "Your session has expired. Sign in again.",
+        "generic": "We couldn't send your review. Try again."
+      }
+    }
   },
   "auth": {
     "menu": {

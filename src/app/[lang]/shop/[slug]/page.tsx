@@ -8,6 +8,7 @@ import { AddToCartForm } from '@/features/cart';
 import {
   ProductGallery,
   ProductGrid,
+  ReviewFormSection,
   ReviewsList,
   VariantPicker,
   breadcrumbJsonLd,
@@ -139,6 +140,11 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
       </div>
 
       <ReviewsList reviews={product.reviews} locale={locale} dict={dict} />
+      <div className="mt-8">
+        <Suspense fallback={null}>
+          <ReviewFormSection slug={product.slug} locale={locale} dict={dict} />
+        </Suspense>
+      </div>
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="mt-16">

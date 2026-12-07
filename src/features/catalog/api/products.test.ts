@@ -37,6 +37,19 @@ describe('products api', () => {
     );
   });
 
+  it('posts a review for the product with the bearer token', async () => {
+    const fetchImpl = respond({ data: { id: 9 } });
+    const api = createProductsApi(createApiClient('http://api.test/api/', fetchImpl));
+    await api.submitReview({ locale: 'es', token: 't0k' }, 'tee shirt', { rating: 4, comment: 'Fits' });
+    const [url, init] = fetchImpl.mock.calls[0];
+    expect(String(url)).toBe('http://api.test/api/products/tee%20shirt/reviews');
+    expect(init).toMatchObject({
+      method: 'POST',
+      body: JSON.stringify({ rating: 4, comment: 'Fits' }),
+      headers: { Authorization: 'Bearer t0k', 'Accept-Language': 'es' },
+    });
+  });
+
   it('rejects a malformed product', async () => {
     const api = createProductsApi(createApiClient('http://api.test/api/', respond({ data: { id: 1 } })));
     await expect(api.get('x')).rejects.toThrow();
