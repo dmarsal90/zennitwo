@@ -62,9 +62,14 @@ export function isOptionAvailable(
   return variants.some((v) => isInStock(v) && matches(v, candidate));
 }
 
-/** Starting selection: the first variant that can be bought, so the page never opens on a dead end. */
-export function defaultSelection(variants: Variant[]): Selection {
-  const first = variants.find(isInStock) ?? variants.find((v) => v.is_active);
+/** Starting selection: the first variant that can be bought, so the page never opens on a dead end. A preferred colour wins when it can be bought. */
+export function defaultSelection(variants: Variant[], preferredColor?: string): Selection {
+  const inColor = (v: Variant) =>
+    v.attribute_values.some((av) => av.attribute?.slug === 'color' && av.slug === preferredColor);
+  const first =
+    variants.find((v) => isInStock(v) && preferredColor && inColor(v)) ??
+    variants.find(isInStock) ??
+    variants.find((v) => v.is_active);
   return Object.fromEntries(
     (first?.attribute_values ?? []).filter((av) => av.attribute).map((av) => [av.attribute!.slug, av.slug]),
   );
@@ -77,4 +82,11 @@ export function imagesForColor<T extends { color: string | null }>(
 ): T[] {
   const matching = images.filter((image) => image.color === null || image.color === color);
   return matching.length > 0 ? matching : images;
+}
+
+/** Colour of the first photo, the one the product card shows, so the page can open on it. */
+export function leadPhotoColor(
+  images: { color: string | null; position: number | null }[],
+): string | undefined {
+  return [...images].sort((a, b) => (a.position ?? 0) - (b.position ?? 0))[0]?.color ?? undefined;
 }

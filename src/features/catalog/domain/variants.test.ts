@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { Variant } from './schemas';
-import { defaultSelection, findVariant, imagesForColor, isOptionAvailable, optionGroups } from './variants';
+import {
+  defaultSelection,
+  findVariant,
+  imagesForColor,
+  isOptionAvailable,
+  leadPhotoColor,
+  optionGroups,
+} from './variants';
 
 const av = (attribute: string, slug: string, sort_order = 0) => ({
   value: slug.toUpperCase(),
@@ -73,5 +80,27 @@ describe('imagesForColor', () => {
     const images = [photo(1, 'blue'), photo(2, 'black')];
     expect(imagesForColor(images, 'red')).toEqual(images);
     expect(imagesForColor(images, undefined)).toEqual(images);
+  });
+});
+
+describe('opening on the colour of the card photo', () => {
+  it('prefers the colour of the lead photo when one of its variants can be bought', () => {
+    expect(defaultSelection(variants, 'red')).toEqual({ color: 'red', size: 'l' });
+  });
+
+  it('falls back to the first buyable variant when that colour is sold out or unknown', () => {
+    expect(defaultSelection(variants, 'blue')).toEqual(defaultSelection(variants));
+    expect(defaultSelection([variant(9, 'red', 'l', 0)], 'red')).toEqual({ color: 'red', size: 'l' });
+  });
+
+  it('reads the colour from the first photo by position', () => {
+    expect(
+      leadPhotoColor([
+        { color: 'black', position: 2 },
+        { color: 'blue', position: 1 },
+      ]),
+    ).toBe('blue');
+    expect(leadPhotoColor([{ color: null, position: 1 }])).toBeUndefined();
+    expect(leadPhotoColor([])).toBeUndefined();
   });
 });

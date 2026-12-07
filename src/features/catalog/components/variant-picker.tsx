@@ -39,8 +39,8 @@ export function VariantPicker({
   dict: Dictionary;
 }) {
   const groups = optionGroups(variants);
-  const [selection, setSelection] = useState(() => defaultSelection(variants));
-  const { setColor } = useSelectedColor();
+  const { color, setColor } = useSelectedColor();
+  const [selection, setSelection] = useState(() => defaultSelection(variants, color));
   const selected = findVariant(variants, selection, groups);
 
   let status = dict.product.select_options;
