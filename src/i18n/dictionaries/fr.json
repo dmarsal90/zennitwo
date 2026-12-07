@@ -95,7 +95,8 @@
         "not_logged_in": "Votre session a expiré. Reconnectez-vous.",
         "generic": "Impossible d'envoyer votre avis. Réessayez."
       }
-    }
+    },
+    "show_photo": "Afficher la photo {n} sur {total}"
   },
   "auth": {
     "menu": {

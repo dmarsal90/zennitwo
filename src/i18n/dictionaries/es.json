@@ -95,7 +95,8 @@
         "not_logged_in": "Tu sesión ha caducado. Inicia sesión de nuevo.",
         "generic": "No pudimos enviar tu reseña. Inténtalo de nuevo."
       }
-    }
+    },
+    "show_photo": "Mostrar foto {n} de {total}"
   },
   "auth": {
     "menu": {
