@@ -95,7 +95,7 @@ async function AddressesContent({ locale }: { locale: Locale }) {
             <ul className="space-y-3">{group.list.map(row)}</ul>
           )}
           <details>
-            <summary className="cursor-pointer py-1 text-sm font-medium">{group.add}</summary>
+            <summary className="cursor-pointer py-3 text-sm font-medium">{group.add}</summary>
             <NewAddressForm type={group.type} locale={locale} copy={dict.checkout} />
           </details>
         </section>

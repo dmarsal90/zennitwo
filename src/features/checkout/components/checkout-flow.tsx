@@ -125,13 +125,13 @@ function Flow({
           <h2 id="bill-title" className="font-display tracking-display text-2xl font-extrabold">
             {copy.billing_title}
           </h2>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex min-h-11 items-center gap-3 text-sm">
             <input
               type="checkbox"
               checked={sameBilling}
               disabled={locked}
               onChange={(e) => setSameBilling(e.target.checked)}
-              className="size-4"
+              className="size-5"
             />
             {copy.same_billing}
           </label>

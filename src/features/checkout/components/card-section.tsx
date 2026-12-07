@@ -148,7 +148,7 @@ export function CardSection({
       )}
       {!disabled && (
         <details className="mt-3" open={usable.length === 0}>
-          <summary className="cursor-pointer py-1 text-sm font-medium">{copy.card_add}</summary>
+          <summary className="cursor-pointer py-3 text-sm font-medium">{copy.card_add}</summary>
           <AddCardForm copy={copy} onSaved={onSelect} />
         </details>
       )}

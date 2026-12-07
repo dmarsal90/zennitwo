@@ -37,7 +37,7 @@ export function ListAction({
       <button
         type="submit"
         disabled={pending}
-        className={`underline disabled:opacity-60 ${tone === 'danger' ? 'text-muted hover:text-sale' : 'hover:text-accent-ink'}`}
+        className={`min-h-11 px-2 underline disabled:opacity-60 ${tone === 'danger' ? 'text-muted hover:text-sale' : 'hover:text-accent-ink'}`}
       >
         {label}
       </button>

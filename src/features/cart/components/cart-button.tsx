@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/get-dictionary';
 import { getCart } from '../api/current-cart';
 
-/** Reads cookies, so render it inside <Suspense>. A failing API shows the bag without a count instead of an error. */
+/** Reads cookies, so render it inside <Suspense>. A failing API shows the cart without a count instead of an error. */
 export async function CartButton({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   let count = 0;
   try {
