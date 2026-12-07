@@ -25,7 +25,7 @@ A page colour of `#0081A2` would give white text 4.5:1; any change of the brand 
 - `@media (prefers-contrast: more)` moves the page to `#005D76` (7.43:1 for white text) and deepens panels and borders.
 - State is never carried by colour alone: selected options show a check, errors show an icon (`.text-sale::before`), the current page/sort chip is filled and bordered.
 - Double focus ring (3px white outline plus a 6px deep halo) on every focusable element.
-- Interactive targets are at least 44px (header, filters, cart, account navigation, buttons).
+- Interactive targets measure at least 44px at 390 px wide on home, shop, product, cart, checkout and account pages (header, filters, list actions, form toggles, file input, buttons). Links inside running text and Stripe's own card fields are not covered.
 - `scrollbar-gutter: stable` and a sticky-footer layout so streamed content does not shift the page.
 - `prefers-reduced-motion` removes transitions and hover motion; forced-colors keeps borders and selection marks.
 

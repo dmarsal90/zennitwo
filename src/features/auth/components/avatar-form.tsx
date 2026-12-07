@@ -43,7 +43,7 @@ export function AvatarForm({
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? 'avatar-error' : undefined}
             onChange={(event) => setClientError(avatarProblem(event.target.files?.[0]))}
-            className="block w-full text-sm"
+            className="file:rounded-control file:border-foreground file:bg-deep file:text-foreground block w-full text-sm file:mr-3 file:min-h-11 file:cursor-pointer file:border-2 file:px-4 file:font-bold"
           />
           {error && (
             <p id="avatar-error" role="alert" className="text-sale text-sm">
