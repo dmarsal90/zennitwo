@@ -18,17 +18,13 @@ export function Collections({
   return (
     <section id="collections" className="scroll-mt-24">
       <h2 className="font-display text-3xl font-extrabold md:text-5xl">{dict.collections.title}</h2>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {collections.map((collection) => {
-          const photo = Boolean(collection.image);
-          return (
-            <li key={collection.id}>
-              <Link
-                href={`/${locale}/collections/${collection.slug}`}
-                className="group bg-surface border-border rounded-card hover:border-accent-ink relative isolate flex h-full min-h-64 flex-col justify-end gap-1 overflow-hidden border p-6 transition-colors"
-              >
+      <ul className="mt-6 grid gap-x-3.5 gap-y-8 sm:grid-cols-2 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-6">
+        {collections.map((collection) => (
+          <li key={collection.id}>
+            <Link href={`/${locale}/collections/${collection.slug}`} className="group block">
+              <div className="bg-cyan shadow-product relative aspect-[4/3] p-[clamp(10px,2vw,20px)]">
                 {collection.image && (
-                  <>
+                  <div className="relative size-full">
                     {/* shortcut: unoptimized until the image host is known, then add remotePatterns and drop this. */}
                     <Image
                       src={collection.image}
@@ -36,31 +32,25 @@ export function Collections({
                       fill
                       unoptimized
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="-z-10 object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-contain transition-transform duration-200 group-hover:scale-105"
                     />
-                    <span
-                      aria-hidden
-                      className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/45 to-black/5"
-                    />
-                  </>
+                  </div>
                 )}
-                <h3 className={`font-display text-2xl font-bold ${photo ? 'text-white' : ''}`}>
-                  {collection.name}
-                </h3>
-                {collection.description && (
-                  <p className={photo ? 'text-white/80' : 'text-muted'}>{collection.description}</p>
-                )}
+              </div>
+              <div className="mt-3 space-y-1 px-1">
+                <h3 className="font-display text-xl font-bold group-hover:underline">{collection.name}</h3>
+                {collection.description && <p className="text-muted">{collection.description}</p>}
                 {collection.products_count !== undefined && (
-                  <p className={`text-sm font-semibold ${photo ? 'text-white' : 'text-accent-ink'}`}>
+                  <p className="text-sm font-semibold">
                     {dict.collections[
                       `items_${new Intl.PluralRules(locale).select(collection.products_count) === 'one' ? 'one' : 'other'}`
                     ].replace('{count}', String(collection.products_count))}
                   </p>
                 )}
-              </Link>
-            </li>
-          );
-        })}
+              </div>
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );
