@@ -7,7 +7,8 @@
     "home": "Home",
     "shop": "Negozio",
     "cart": "Carrello",
-    "skip": "Salta al contenuto"
+    "skip": "Salta al contenuto",
+    "menu": "Menu"
   },
   "language": {
     "label": "Lingua"

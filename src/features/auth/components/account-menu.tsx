@@ -22,9 +22,22 @@ export async function AccountMenu({ locale, dict }: { locale: Locale; dict: Dict
     return (
       <Link
         href={`/${locale}/login`}
-        className="border-border hover:border-accent-ink rounded-full border px-3 py-2 text-sm font-medium transition-colors sm:px-4"
+        className="font-display rounded-control inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-base font-bold underline-offset-4 hover:underline sm:px-2"
       >
-        {dict.auth.menu.login}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+          className="size-6"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span className="sr-only sm:not-sr-only">{dict.auth.menu.login}</span>
       </Link>
     );
   }
