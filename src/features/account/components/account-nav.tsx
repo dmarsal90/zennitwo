@@ -23,7 +23,7 @@ export function AccountNav({ locale, copy }: { locale: Locale; copy: Dictionary[
             key={link.href}
             href={link.href}
             aria-current={current ? 'page' : undefined}
-            className={`rounded-full border px-4 py-2 text-sm font-medium ${current ? 'bg-foreground text-accent-foreground border-foreground' : 'border-border hover:border-accent-ink'}`}
+            className={`rounded-full border px-4 py-2 text-sm font-medium ${current ? 'bg-accent text-accent-foreground border-foreground font-semibold' : 'border-border hover:border-accent-ink'}`}
           >
             {link.label}
           </Link>

@@ -17,12 +17,14 @@ export function Collections({
 
   return (
     <section id="collections" className="scroll-mt-24">
-      <h2 className="font-display text-3xl font-bold md:text-5xl">{dict.collections.title}</h2>
+      <h2 className="font-display tracking-display text-3xl font-extrabold md:text-5xl">
+        {dict.collections.title}
+      </h2>
       <ul className="mt-6 grid gap-x-3.5 gap-y-8 sm:grid-cols-2 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-6">
         {collections.map((collection) => (
           <li key={collection.id}>
             <Link href={`/${locale}/collections/${collection.slug}`} className="group block">
-              <div className="bg-cyan shadow-product relative aspect-[4/3] p-[clamp(10px,2vw,20px)]">
+              <div className="bg-surface shadow-product relative aspect-[4/3] p-[clamp(10px,2vw,20px)]">
                 {collection.image && (
                   <div className="relative size-full">
                     {/* shortcut: unoptimized until the image host is known, then add remotePatterns and drop this. */}

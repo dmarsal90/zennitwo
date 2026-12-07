@@ -1,25 +1,39 @@
 @import 'tailwindcss';
 
-/* Minimal editorial theme (Zennittwo_Minimal_Editorial_Design): white page, black type and controls, and the brand
-   cyan (#01BDFB, the client's reference) only behind the product photos. */
+/* Modern Urban Editorial theme (Zennittwo_Modern_Editorial_V5): bright cyan page, white type and icons, deep-cyan
+   panels and controls. White on the page cyan measures 2.60:1 (below WCAG AA); the client chose it knowingly, so
+   reading text, forms and actions sit on --surface/--deep (4.88:1 and 7.43:1) wherever the layout allows. */
 :root {
-  --background: #ffffff;
-  --foreground: #101010;
-  --brand-cyan: #01bdfb;
-  --surface: #f2f2f2;
-  --muted: #595959;
-  --border: #dadada;
-  --accent: #101010;
+  --background: #00aedb;
+  --foreground: #ffffff;
+  --surface: #007b9a;
+  --deep: #005d76;
+  --photo-neutral: #f5f5f5;
+  --muted: #ffffff;
+  --border: rgb(255 255 255 / 0.55);
+  --accent: #005d76;
   --accent-foreground: #ffffff;
-  --accent-ink: #101010;
-  --sale: #b42318;
+  --accent-ink: #ffffff;
+  --sale: #ffffff;
   color-scheme: light;
+}
+
+/* Voluntary high-contrast mode (OS setting): the page itself moves onto a deep cyan, so white type passes AA everywhere. */
+@media (prefers-contrast: more) {
+  :root {
+    --background: #005d76;
+    --surface: #00485c;
+    --deep: #003646;
+    --accent: #00485c;
+    --border: #ffffff;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-cyan: var(--brand-cyan);
   --color-surface: var(--surface);
+  --color-deep: var(--deep);
+  --color-photo: var(--photo-neutral);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
@@ -29,10 +43,11 @@
   --color-sale: var(--sale);
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
-  --radius-card: 0;
-  --radius-panel: 0.5rem;
-  --radius-control: 0.375rem;
-  --shadow-product: 4px 5px 8px rgb(0 0 0 / 0.16);
+  --tracking-display: -0.035em;
+  --radius-card: 0.875rem;
+  --radius-panel: 1rem;
+  --radius-control: 0.625rem;
+  --shadow-product: 4px 6px 12px rgb(0 93 118 / 0.28);
 }
 
 /* Native checkboxes, radios and progress bars take the theme colour instead of the browser's default blue. */
@@ -41,7 +56,7 @@
 }
 
 html {
-  scrollbar-color: var(--accent) var(--background);
+  scrollbar-color: var(--deep) var(--background);
 }
 
 body {
@@ -50,9 +65,24 @@ body {
   font-family: var(--font-body), system-ui, sans-serif;
 }
 
+/* Double focus ring (white over deep cyan) so it reads on the page cyan, on panels and on photos. */
 :focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 2px;
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--deep);
+}
+
+/* Browsers paint autofilled fields pale; keep the white type readable on the deep control colour. */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: 0 0 0 100px var(--deep) inset;
+  caret-color: #ffffff;
+}
+
+select option {
+  background: var(--deep);
+  color: #ffffff;
 }
 
 /* Status pages: the copy settles into place once (transform only, so the buttons are visible from the first paint). */
@@ -106,8 +136,8 @@ body {
    native select with the same closed look (the open list stays the browser's own). */
 .themed-select {
   appearance: none;
-  background: var(--background)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101010' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+  background: var(--deep)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     no-repeat right 0.75rem center / 1.25rem;
   padding-right: 2.5rem;
 }
@@ -119,12 +149,12 @@ body {
   }
 
   .themed-select {
-    background: var(--background);
+    background: var(--deep);
     padding-right: 0.75rem;
   }
 
   .themed-select::picker-icon {
-    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23101010' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     transition: rotate 0.2s;
   }
 
@@ -137,8 +167,8 @@ body {
     padding: 0.375rem;
     border: 1px solid var(--border);
     border-radius: 1rem;
-    background: var(--surface);
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+    background: var(--deep);
+    box-shadow: var(--shadow-product);
   }
 
   .themed-select option {
@@ -149,12 +179,25 @@ body {
 
   .themed-select option:hover,
   .themed-select option:focus-visible {
-    background: var(--border);
+    background: var(--surface);
     outline: none;
+    box-shadow: none;
   }
 
   .themed-select option:checked {
     font-weight: 600;
-    background: color-mix(in srgb, var(--accent) 35%, transparent);
+    background: var(--surface);
   }
+}
+
+/* Heavy display type at -0.035em runs the words together; a touch of word spacing keeps them apart. */
+.tracking-display {
+  word-spacing: 0.08em;
+}
+
+/* Placeholders: 90% white measures 6.36:1 on --deep (4.28:1 on --surface). */
+input::placeholder,
+textarea::placeholder {
+  color: rgb(255 255 255 / 0.9);
+  opacity: 1;
 }

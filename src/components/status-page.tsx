@@ -24,7 +24,7 @@ export function StatusPage({
         <p aria-hidden className="font-display text-7xl leading-none font-bold md:text-9xl">
           {code}
         </p>
-        <h1 className="font-display mt-4 text-4xl leading-[1.1] font-bold md:text-6xl">
+        <h1 className="font-display tracking-display mt-4 text-4xl leading-[1.1] font-extrabold md:text-6xl">
           <span className="sr-only">{code}: </span>
           {title}
         </h1>

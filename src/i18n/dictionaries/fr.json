@@ -7,7 +7,8 @@
     "home": "Accueil",
     "shop": "Boutique",
     "cart": "Panier",
-    "skip": "Aller au contenu"
+    "skip": "Aller au contenu",
+    "menu": "Menu"
   },
   "language": {
     "label": "Langue"

@@ -89,7 +89,7 @@ async function AddressesContent({ locale }: { locale: Locale }) {
     <div className="space-y-10">
       {groups.map((group) => (
         <section key={group.type} aria-labelledby={`${group.type}-title`} className="space-y-4">
-          <h2 id={`${group.type}-title`} className="font-display text-2xl font-bold">
+          <h2 id={`${group.type}-title`} className="font-display tracking-display text-2xl font-extrabold">
             {group.title}
           </h2>
           {group.list.length === 0 ? (
@@ -114,7 +114,9 @@ export default async function AddressesPage() {
 
   return (
     <section className="space-y-6">
-      <h1 className="font-display text-4xl font-bold">{dict.myAccount.addresses_title}</h1>
+      <h1 className="font-display tracking-display text-3xl font-extrabold md:text-5xl">
+        {dict.myAccount.addresses_title}
+      </h1>
       <Suspense fallback={<p className="text-muted">…</p>}>
         <AddressesContent locale={locale} />
       </Suspense>

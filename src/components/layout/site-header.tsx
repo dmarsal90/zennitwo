@@ -5,37 +5,42 @@ import { CartButton } from '@/features/cart';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/get-dictionary';
+import { MobileMenu } from './mobile-menu';
 
 const navLink =
-  'font-display inline-flex min-h-11 items-center text-base font-bold hover:underline underline-offset-4';
+  'font-display rounded-control inline-flex min-h-11 items-center px-2 text-base font-bold underline-offset-4 hover:underline';
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const language = <LanguageSwitcher current={locale} label={dict.language.label} />;
   return (
-    <header className="border-border bg-background z-40 border-b sm:sticky sm:top-0">
-      <div className="mx-auto flex max-w-[100rem] flex-wrap items-center justify-between gap-x-4 px-4 sm:grid sm:min-h-20 sm:grid-cols-[1fr_auto_1fr] sm:px-6 lg:px-8">
+    <header className="bg-background relative z-40 sm:sticky sm:top-0">
+      <div className="mx-auto grid h-16 max-w-[100rem] grid-cols-[1fr_auto_1fr] items-center gap-x-2 px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
+        <MobileMenu label={dict.nav.menu}>
+          <nav aria-label={dict.nav.menu} className="flex flex-col gap-1 sm:flex-row sm:gap-2">
+            <Link href={`/${locale}/shop`} className={navLink}>
+              {dict.nav.shop}
+            </Link>
+            <Link href={`/${locale}#collections`} className={navLink}>
+              {dict.collections.title}
+            </Link>
+          </nav>
+          <div className="border-border mt-1 border-t pt-1 sm:hidden">{language}</div>
+        </MobileMenu>
         <Link
           href={`/${locale}`}
-          className="font-display order-1 inline-flex min-h-14 items-center text-xl font-bold uppercase sm:order-2 sm:text-3xl"
+          className="font-display rounded-control inline-flex min-h-11 items-center text-xl font-bold tracking-tight uppercase sm:text-3xl"
         >
           {dict.meta.title}
         </Link>
-        <div className="order-2 flex items-center gap-1.5 sm:order-3 sm:gap-2 sm:justify-self-end">
-          <LanguageSwitcher current={locale} label={dict.language.label} />
-          <Suspense>
-            <CartButton locale={locale} dict={dict} />
-          </Suspense>
+        <div className="flex items-center justify-self-end sm:gap-2">
+          <div className="hidden sm:block">{language}</div>
           <Suspense>
             <AccountMenu locale={locale} dict={dict} />
           </Suspense>
+          <Suspense>
+            <CartButton locale={locale} dict={dict} />
+          </Suspense>
         </div>
-        <nav className="order-3 flex w-full gap-6 sm:order-1 sm:w-auto">
-          <Link href={`/${locale}/shop`} className={navLink}>
-            {dict.nav.shop}
-          </Link>
-          <Link href={`/${locale}#collections`} className={navLink}>
-            {dict.collections.title}
-          </Link>
-        </nav>
       </div>
     </header>
   );

@@ -46,7 +46,7 @@ async function OrderContent({ locale, params }: { locale: Locale; params: Props[
         aria-labelledby="order-sum"
         className="bg-surface border-border rounded-panel h-fit space-y-4 border p-5"
       >
-        <h2 id="order-sum" className="font-display text-2xl font-bold">
+        <h2 id="order-sum" className="font-display tracking-display text-2xl font-extrabold">
           {copy.order_title.replace('{number}', order.order_number)}
         </h2>
         <ul className="divide-border divide-y text-sm">

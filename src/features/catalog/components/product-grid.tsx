@@ -20,7 +20,7 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
     >
       <li>
         <Link href={`/${locale}/shop/${product.slug}`} className="group block">
-          <div className="bg-cyan shadow-product relative aspect-square p-[clamp(10px,2vw,20px)]">
+          <div className="bg-surface shadow-product relative aspect-square p-[clamp(10px,2vw,20px)]">
             {image ? (
               // shortcut: unoptimized until the image host is known, then add remotePatterns and drop this.
               <div className="relative size-full">
@@ -39,7 +39,7 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
               </span>
             )}
             {onSale && (
-              <span className="bg-sale text-accent-foreground absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold">
+              <span className="bg-foreground text-deep absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold">
                 {dict.shop.sale}
               </span>
             )}

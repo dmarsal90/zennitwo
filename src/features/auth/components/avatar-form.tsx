@@ -29,7 +29,7 @@ export function AvatarForm({
       aria-labelledby="photo-title"
       className="bg-surface border-border rounded-panel space-y-3 border p-4"
     >
-      <h2 id="photo-title" className="font-display font-bold">
+      <h2 id="photo-title" className="font-display tracking-display font-extrabold">
         {copy.account.photo_title}
       </h2>
       <div className="flex items-center gap-4">

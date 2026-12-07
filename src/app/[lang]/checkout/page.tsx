@@ -38,7 +38,7 @@ async function CheckoutContent({ locale }: { locale: Locale }) {
   if (!user.email_verified_at) {
     return (
       <section className="bg-surface border-border rounded-panel max-w-xl space-y-4 border p-5">
-        <h2 className="font-display text-2xl font-bold">{copy.verify_title}</h2>
+        <h2 className="font-display tracking-display text-2xl font-extrabold">{copy.verify_title}</h2>
         <p className="text-muted">{copy.verify_text}</p>
         <ResendForm locale={locale} copy={dict.auth} />
       </section>
@@ -85,7 +85,9 @@ export default async function CheckoutPage() {
 
   return (
     <>
-      <h1 className="font-display mb-6 text-4xl font-bold">{dict.checkout.title}</h1>
+      <h1 className="font-display tracking-display mb-6 text-3xl font-extrabold md:text-5xl">
+        {dict.checkout.title}
+      </h1>
       <Suspense fallback={<p className="text-muted">…</p>}>
         <CheckoutContent locale={locale} />
       </Suspense>
