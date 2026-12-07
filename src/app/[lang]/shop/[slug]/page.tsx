@@ -9,6 +9,7 @@ import {
   ProductGallery,
   ProductGrid,
   ProductSection,
+  ProductSelection,
   ReviewFormSection,
   ReviewsList,
   VariantPicker,
@@ -104,63 +105,65 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
         </ol>
       </nav>
 
-      <div className="grid gap-[clamp(1.5rem,3vw,2.5rem)] lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <ProductGallery product={product} dict={dict} />
-        <div className="bg-surface rounded-panel space-y-6 p-[clamp(1rem,2.5vw,2rem)] lg:sticky lg:top-24 lg:self-start">
-          <header className="space-y-2">
-            {product.brand && (
-              <Link
-                href={`/${locale}/shop?brand=${product.brand.slug}`}
-                className="text-sm tracking-wide uppercase hover:underline"
-              >
-                {product.brand.name}
-              </Link>
+      <ProductSelection variants={product.variants}>
+        <div className="grid gap-[clamp(1.5rem,3vw,2.5rem)] lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <ProductGallery product={product} dict={dict} />
+          <div className="bg-surface rounded-panel space-y-6 p-[clamp(1rem,2.5vw,2rem)] lg:sticky lg:top-24 lg:self-start">
+            <header className="space-y-2">
+              {product.brand && (
+                <Link
+                  href={`/${locale}/shop?brand=${product.brand.slug}`}
+                  className="text-sm tracking-wide uppercase hover:underline"
+                >
+                  {product.brand.name}
+                </Link>
+              )}
+              <h1 className="font-display tracking-display text-2xl leading-[1.1] font-extrabold uppercase md:text-4xl">
+                {product.name}
+              </h1>
+              {product.short_description && <p>{product.short_description}</p>}
+            </header>
+
+            <VariantPicker
+              productId={product.id}
+              productInStock={!product.track_quantity || product.quantity > 0}
+              AddToCart={AddToCartForm}
+              variants={product.variants}
+              price={product.price}
+              compareAt={product.compare_at_price}
+              locale={locale}
+              dict={dict}
+            />
+
+            {product.description && (
+              <ProductSection title={dict.product.details}>
+                <p className="whitespace-pre-line">{product.description}</p>
+              </ProductSection>
             )}
-            <h1 className="font-display tracking-display text-2xl leading-[1.1] font-extrabold uppercase md:text-4xl">
-              {product.name}
-            </h1>
-            {product.short_description && <p>{product.short_description}</p>}
-          </header>
-
-          <VariantPicker
-            productId={product.id}
-            productInStock={!product.track_quantity || product.quantity > 0}
-            AddToCart={AddToCartForm}
-            variants={product.variants}
-            price={product.price}
-            compareAt={product.compare_at_price}
-            locale={locale}
-            dict={dict}
-          />
-
-          {product.description && (
-            <ProductSection title={dict.product.details}>
-              <p className="whitespace-pre-line">{product.description}</p>
-            </ProductSection>
-          )}
-          {product.material && (
-            <ProductSection title={dict.product.materials}>
-              <p>{product.material}</p>
-            </ProductSection>
-          )}
-          {shop && shop.free_shipping_threshold > 0 && shop.shipping_cost > 0 && (
-            <ProductSection title={dict.product.shipping}>
-              <p>
-                {dict.product.shipping_free_over.replace(
-                  '{amount}',
-                  formatMoney(shop.free_shipping_threshold, locale, shop.currency),
-                )}
-              </p>
-              <p>
-                {dict.product.shipping_cost.replace(
-                  '{amount}',
-                  formatMoney(shop.shipping_cost, locale, shop.currency),
-                )}
-              </p>
-            </ProductSection>
-          )}
+            {product.material && (
+              <ProductSection title={dict.product.materials}>
+                <p>{product.material}</p>
+              </ProductSection>
+            )}
+            {shop && shop.free_shipping_threshold > 0 && shop.shipping_cost > 0 && (
+              <ProductSection title={dict.product.shipping}>
+                <p>
+                  {dict.product.shipping_free_over.replace(
+                    '{amount}',
+                    formatMoney(shop.free_shipping_threshold, locale, shop.currency),
+                  )}
+                </p>
+                <p>
+                  {dict.product.shipping_cost.replace(
+                    '{amount}',
+                    formatMoney(shop.shipping_cost, locale, shop.currency),
+                  )}
+                </p>
+              </ProductSection>
+            )}
+          </div>
         </div>
-      </div>
+      </ProductSelection>
 
       <ReviewsList reviews={product.reviews} locale={locale} dict={dict} />
       <div className="mt-8">

@@ -45,6 +45,8 @@ export const productImageSchema = z.object({
   url: z.string(),
   alt: z.string().nullable(),
   position: z.number().nullable(),
+  /** Slug of the colour this photo belongs to; null means it is shown for every colour. */
+  color: z.string().nullable().default(null),
 });
 
 export const reviewSchema = z.object({

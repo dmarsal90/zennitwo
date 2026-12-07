@@ -69,3 +69,12 @@ export function defaultSelection(variants: Variant[]): Selection {
     (first?.attribute_values ?? []).filter((av) => av.attribute).map((av) => [av.attribute!.slug, av.slug]),
   );
 }
+
+/** Photos for the chosen colour plus the ones for every colour; when none apply, all of them so the gallery is never empty. */
+export function imagesForColor<T extends { color: string | null }>(
+  images: T[],
+  color: string | undefined,
+): T[] {
+  const matching = images.filter((image) => image.color === null || image.color === color);
+  return matching.length > 0 ? matching : images;
+}
