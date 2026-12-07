@@ -4,10 +4,11 @@ import { notFound } from 'next/navigation';
 import { lang } from 'next/root-params';
 import { Suspense } from 'react';
 import { JsonLd } from '@/components/json-ld';
-import { AddToCartForm } from '@/features/cart';
+import { AddToCartForm, getShopConfig } from '@/features/cart';
 import {
   ProductGallery,
   ProductGrid,
+  ProductSection,
   ReviewFormSection,
   ReviewsList,
   VariantPicker,
@@ -19,6 +20,7 @@ import {
 import { defaultLocale, hasLocale, locales, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/get-dictionary';
 import { env } from '@/lib/env';
+import { formatMoney } from '@/lib/money';
 
 type Props = PageProps<'/[lang]/shop/[slug]'>;
 
@@ -44,10 +46,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 async function ProductDetail({ locale, params }: { locale: Locale; params: Props['params'] }) {
   const { slug } = await params;
-  const [dict, product, related] = await Promise.all([
+  const [dict, product, related, shop] = await Promise.all([
     getDictionary(locale),
     getProduct(slug),
     getRelatedProducts(slug),
+    getShopConfig(),
   ]);
   if (!product) notFound();
 
@@ -131,24 +134,30 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
           />
 
           {product.description && (
-            <details className="group border-border border-y">
-              <summary className="font-display flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
-                {dict.product.details}
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  aria-hidden
-                  className="size-5 shrink-0"
-                >
-                  <path d="M5 12h14" />
-                  <path d="M12 5v14" className="group-open:hidden" />
-                </svg>
-              </summary>
-              <p className="pt-1 pb-4 whitespace-pre-line">{product.description}</p>
-            </details>
+            <ProductSection title={dict.product.details}>
+              <p className="whitespace-pre-line">{product.description}</p>
+            </ProductSection>
+          )}
+          {product.material && (
+            <ProductSection title={dict.product.materials}>
+              <p>{product.material}</p>
+            </ProductSection>
+          )}
+          {shop && shop.free_shipping_threshold > 0 && shop.shipping_cost > 0 && (
+            <ProductSection title={dict.product.shipping}>
+              <p>
+                {dict.product.shipping_free_over.replace(
+                  '{amount}',
+                  formatMoney(shop.free_shipping_threshold, locale, shop.currency),
+                )}
+              </p>
+              <p>
+                {dict.product.shipping_cost.replace(
+                  '{amount}',
+                  formatMoney(shop.shipping_cost, locale, shop.currency),
+                )}
+              </p>
+            </ProductSection>
           )}
         </div>
       </div>

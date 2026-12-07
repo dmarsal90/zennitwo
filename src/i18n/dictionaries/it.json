@@ -97,7 +97,11 @@
         "generic": "Non siamo riusciti a inviare la recensione. Riprova."
       }
     },
-    "show_photo": "Mostra foto {n} di {total}"
+    "show_photo": "Mostra foto {n} di {total}",
+    "materials": "Materiali",
+    "shipping": "Spedizione",
+    "shipping_free_over": "Spedizione gratuita per ordini superiori a {amount}.",
+    "shipping_cost": "Sotto questa soglia, la spedizione costa {amount}."
   },
   "auth": {
     "menu": {

@@ -10,6 +10,7 @@ const product: Product = {
   sku: 'T-1',
   description: 'Soft',
   short_description: null,
+  material: null,
   price: 20,
   compare_at_price: null,
   is_featured: false,

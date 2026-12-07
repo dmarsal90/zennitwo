@@ -97,7 +97,11 @@
         "generic": "Impossible d'envoyer votre avis. Réessayez."
       }
     },
-    "show_photo": "Afficher la photo {n} sur {total}"
+    "show_photo": "Afficher la photo {n} sur {total}",
+    "materials": "Matières",
+    "shipping": "Livraison",
+    "shipping_free_over": "Livraison gratuite pour toute commande de plus de {amount}.",
+    "shipping_cost": "En dessous, la livraison coûte {amount}."
   },
   "auth": {
     "menu": {

@@ -97,7 +97,11 @@
         "generic": "Não foi possível enviar a tua avaliação. Tenta novamente."
       }
     },
-    "show_photo": "Mostrar foto {n} de {total}"
+    "show_photo": "Mostrar foto {n} de {total}",
+    "materials": "Materiais",
+    "shipping": "Envio",
+    "shipping_free_over": "Envio gratuito em encomendas acima de {amount}.",
+    "shipping_cost": "Abaixo disso, o envio custa {amount}."
   },
   "auth": {
     "menu": {

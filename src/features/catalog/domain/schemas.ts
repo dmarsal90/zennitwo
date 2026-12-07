@@ -66,6 +66,7 @@ export const productSchema = z.object({
   sku: z.string(),
   description: z.string().nullable(),
   short_description: z.string().nullable(),
+  material: z.string().nullable().default(null),
   price: money,
   compare_at_price: money.nullable(),
   is_featured: z.boolean(),
