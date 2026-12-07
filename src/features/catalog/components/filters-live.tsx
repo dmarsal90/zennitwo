@@ -100,7 +100,7 @@ export function FiltersLive({
       <div key={`top-${version}`}>{top}</div>
 
       <details
-        className="group bg-surface border-border rounded-panel border"
+        className="group bg-surface rounded-panel"
         open={open}
         onToggle={(event) => setOpen(event.currentTarget.open)}
       >
@@ -142,18 +142,12 @@ export function FiltersLive({
 
       <div className="flex items-center gap-4">
         <noscript>
-          <button
-            type="submit"
-            className="bg-accent text-accent-foreground rounded-full px-5 py-2 font-semibold"
-          >
+          <button type="submit" className="btn-primary btn-sm">
             {applyLabel}
           </button>
         </noscript>
         {hasActive && (
-          <ShopLink
-            href={clearHref}
-            className="border-border hover:border-foreground rounded-full border px-4 py-2 text-sm font-medium transition-colors"
-          >
+          <ShopLink href={clearHref} className="btn-secondary btn-sm">
             {clearLabel}
           </ShopLink>
         )}

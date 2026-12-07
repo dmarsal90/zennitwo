@@ -18,8 +18,12 @@ async function AccountContent({ locale }: { locale: Locale }) {
   const { auth } = dict;
 
   return (
-    <AuthShell title={auth.account.title} intro={auth.account.hello.replace('{name}', user.name)}>
-      <dl className="bg-surface border-border rounded-panel space-y-1 border p-4">
+    <AuthShell
+      title={auth.account.title}
+      intro={auth.account.hello.replace('{name}', user.name)}
+      panel={false}
+    >
+      <dl className="bg-surface rounded-panel space-y-1 p-5">
         <dt className="text-muted text-sm">{auth.fields.email}</dt>
         <dd>{user.email}</dd>
         <dd className={user.email_verified_at ? 'text-sm' : 'text-sale text-sm'}>
@@ -30,10 +34,7 @@ async function AccountContent({ locale }: { locale: Locale }) {
       {!user.email_verified_at && <ResendForm locale={locale} copy={auth} />}
       <form action={logout}>
         <input type="hidden" name="locale" value={locale} />
-        <button
-          type="submit"
-          className="border-border hover:border-accent-ink rounded-full border px-5 py-2 font-semibold"
-        >
+        <button type="submit" className="btn-secondary btn-sm">
           {auth.account.logout}
         </button>
       </form>

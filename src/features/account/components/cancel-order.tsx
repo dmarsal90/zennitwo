@@ -34,33 +34,17 @@ export function CancelOrder({
       <input type="hidden" name="id" value={orderNumber} />
       <input type="hidden" name="locale" value={locale} />
       {!asking ? (
-        <button
-          type="button"
-          onClick={() => setAsking(true)}
-          className="border-border hover:border-sale hover:text-sale rounded-full border px-5 py-2 text-sm font-semibold"
-        >
+        <button type="button" onClick={() => setAsking(true)} className="btn-secondary btn-sm">
           {copy.cancel_order}
         </button>
       ) : (
-        <div
-          role="group"
-          aria-label={copy.cancel_order}
-          className="bg-surface border-border rounded-panel space-y-3 border p-4"
-        >
+        <div role="group" aria-label={copy.cancel_order} className="bg-surface rounded-panel space-y-3 p-5">
           <p className="text-sm">{copy.cancel_confirm}</p>
           <div className="flex gap-3">
-            <button
-              type="submit"
-              disabled={pending}
-              className="bg-foreground text-deep rounded-full px-5 py-2 text-sm font-semibold disabled:opacity-60"
-            >
+            <button type="submit" disabled={pending} className="btn-primary btn-sm">
               {copy.cancel_yes}
             </button>
-            <button
-              type="button"
-              onClick={() => setAsking(false)}
-              className="border-border hover:border-accent-ink rounded-full border px-5 py-2 text-sm font-semibold"
-            >
+            <button type="button" onClick={() => setAsking(false)} className="btn-secondary btn-sm">
               {copy.cancel_no}
             </button>
           </div>

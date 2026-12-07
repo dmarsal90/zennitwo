@@ -38,7 +38,7 @@ interface Props {
 
 const pick = (list: { id: number; is_default: boolean }[]) =>
   (list.find((i) => i.is_default) ?? list[0])?.id ?? null;
-const section = 'bg-surface border-border rounded-panel space-y-4 border p-5';
+const section = 'bg-surface rounded-panel space-y-4 p-5 md:p-6';
 
 function Flow({
   locale,
@@ -204,7 +204,7 @@ function Flow({
           type="button"
           onClick={pay}
           disabled={!ready || !stripe || busy}
-          className="bg-accent text-accent-foreground w-full rounded-full px-6 py-3 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary w-full"
         >
           {busy ? copy.paying : locked ? copy.retry : copy.pay.replace('{amount}', money(totals.total))}
         </button>
@@ -216,7 +216,7 @@ function Flow({
         {!locked && (
           <Link
             href={`/${locale}/cart`}
-            className="text-muted hover:text-foreground block py-1 text-center text-sm underline"
+            className="flex min-h-11 items-center justify-center text-sm underline underline-offset-4 hover:no-underline"
           >
             {copy.edit_cart}
           </Link>

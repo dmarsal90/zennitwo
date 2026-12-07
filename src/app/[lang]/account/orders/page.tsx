@@ -51,7 +51,7 @@ async function OrdersContent({
         {orders.data.map((order) => (
           <li
             key={order.order_number}
-            className="bg-surface border-border rounded-panel flex flex-wrap items-center justify-between gap-4 border p-4"
+            className="bg-surface rounded-panel flex flex-wrap items-center justify-between gap-4 p-5"
           >
             <div className="min-w-0 space-y-1">
               <Link
@@ -79,7 +79,7 @@ async function OrdersContent({
             <Link
               href={`/${locale}/account/orders?page=${page - 1}`}
               rel="prev"
-              className="border-border hover:border-accent-ink rounded-full border px-4 py-2 text-sm"
+              className="btn-secondary btn-sm"
             >
               {copy.prev}
             </Link>
@@ -93,7 +93,7 @@ async function OrdersContent({
             <Link
               href={`/${locale}/account/orders?page=${page + 1}`}
               rel="next"
-              className="border-border hover:border-accent-ink rounded-full border px-4 py-2 text-sm"
+              className="btn-secondary btn-sm"
             >
               {copy.next}
             </Link>

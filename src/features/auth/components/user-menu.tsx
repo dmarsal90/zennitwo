@@ -58,7 +58,7 @@ export function UserMenu({
       {open && (
         <div
           id="user-menu"
-          className="bg-surface border-border rounded-panel absolute right-0 z-50 mt-2 w-64 border p-2 shadow-lg"
+          className="bg-surface rounded-panel shadow-product absolute right-0 z-50 mt-2 w-64 p-2"
         >
           <div className="flex items-center gap-3 px-3 py-2">
             <Avatar name={user.name} photo={user.avatar_url} gravatar={gravatar} size={40} />

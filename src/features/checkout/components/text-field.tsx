@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes } from 'react';
 
-export const controlClass = 'border-border bg-surface rounded-control w-full border px-3 py-2';
+export const controlClass = 'border-border bg-deep rounded-control min-h-11 w-full border px-3 py-2';
 
 export function TextField({
   id,

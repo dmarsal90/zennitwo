@@ -41,7 +41,7 @@ async function CardsContent({ locale }: { locale: Locale }) {
           {cards.map((card) => (
             <li
               key={card.id}
-              className={`bg-surface border-border rounded-panel flex flex-wrap items-center justify-between gap-4 border p-4 ${card.is_expired ? 'opacity-60' : ''}`}
+              className={`bg-surface rounded-panel flex flex-wrap items-center justify-between gap-4 p-5 ${card.is_expired ? 'opacity-60' : ''}`}
             >
               <p className="text-sm">
                 <span className="font-medium capitalize">

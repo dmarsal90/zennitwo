@@ -5,7 +5,7 @@ import type { FilterOptions, Taxonomy } from '../domain/schemas';
 import { FiltersLive } from './filters-live';
 
 const control =
-  'border-border bg-deep rounded-xl hover:border-foreground/40 focus:border-accent-ink w-full border px-3 py-2.5 text-sm transition-colors';
+  'border-border bg-deep rounded-xl hover:border-foreground/40 focus:border-accent-ink min-h-11 w-full border px-3 py-2.5 text-sm transition-colors';
 const labelClass = 'text-muted block text-xs font-semibold tracking-wide uppercase';
 const chip =
   'border-border hover:border-foreground peer-checked:bg-accent peer-checked:text-accent-foreground peer-checked:border-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-full border px-4 py-1 text-sm transition-colors select-none';
@@ -93,7 +93,7 @@ function ColourPicker({
   if (items.length === 0) return null;
   const chosen = items.filter((i) => selected.includes(i.slug));
   return (
-    <details className="group border-border bg-surface rounded-xl border">
+    <details className="group bg-surface rounded-panel">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-3 text-sm select-none [&::-webkit-details-marker]:hidden">
         <span className={labelClass}>{legend}</span>
         {chosen.length > 0 && (

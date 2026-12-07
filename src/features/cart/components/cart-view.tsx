@@ -29,10 +29,7 @@ export function CartView({
     return (
       <div className="space-y-4 py-8">
         <p className="text-muted">{copy.empty}</p>
-        <Link
-          href={`/${locale}/shop`}
-          className="bg-accent text-accent-foreground inline-block rounded-full px-6 py-3 font-semibold"
-        >
+        <Link href={`/${locale}/shop`} className="btn-primary">
           {copy.empty_cta}
         </Link>
       </div>
@@ -52,7 +49,7 @@ export function CartView({
             <li key={item.key} className="flex gap-4 py-5">
               <Link
                 href={`/${locale}/shop/${item.product.slug}`}
-                className="bg-surface border-border rounded-card relative block aspect-[4/5] w-24 shrink-0 overflow-hidden border"
+                className="bg-surface rounded-card relative block aspect-square w-24 shrink-0 overflow-hidden"
               >
                 {image?.url ? (
                   // shortcut: unoptimized until the image host is known, then add remotePatterns and drop this.
@@ -62,7 +59,7 @@ export function CartView({
                     fill
                     unoptimized
                     sizes="96px"
-                    className="object-cover"
+                    className="object-contain p-2"
                   />
                 ) : (
                   <span className="text-muted flex h-full items-center justify-center p-1 text-center text-xs">
@@ -75,7 +72,7 @@ export function CartView({
                   <div className="min-w-0">
                     <Link
                       href={`/${locale}/shop/${item.product.slug}`}
-                      className="inline-block py-1 font-medium hover:underline"
+                      className="inline-flex min-h-11 items-center font-medium hover:underline"
                     >
                       {item.product.name}
                     </Link>
@@ -99,7 +96,7 @@ export function CartView({
         })}
       </ul>
 
-      <aside className="bg-surface border-border rounded-panel h-fit space-y-4 border p-5 lg:sticky lg:top-24">
+      <aside className="bg-surface rounded-panel h-fit space-y-4 p-6 lg:sticky lg:top-24">
         {shipping && (
           <div className="space-y-2">
             <p className="text-sm">
@@ -127,15 +124,12 @@ export function CartView({
           <span>{money(cart.subtotal)}</span>
         </p>
         <p className="text-muted text-sm">{copy.note}</p>
-        <Link
-          href={checkoutHref}
-          className="bg-accent text-accent-foreground block rounded-full px-6 py-3 text-center font-semibold"
-        >
+        <Link href={checkoutHref} className="btn-primary w-full">
           {signedIn ? copy.checkout : copy.checkout_login}
         </Link>
         <Link
           href={`/${locale}/shop`}
-          className="text-muted hover:text-foreground block py-1 text-center text-sm underline"
+          className="flex min-h-11 items-center justify-center text-sm underline underline-offset-4 hover:no-underline"
         >
           {copy.continue_shopping}
         </Link>

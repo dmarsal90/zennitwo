@@ -148,11 +148,7 @@ export function NewAddressForm({
         </p>
       )}
       <div className="sm:col-span-2">
-        <button
-          type="submit"
-          disabled={pending}
-          className="border-border hover:border-accent-ink rounded-full border px-5 py-2 font-semibold disabled:opacity-60"
-        >
+        <button type="submit" disabled={pending} className="btn-secondary btn-sm">
           {copy.save_address}
         </button>
       </div>
@@ -189,7 +185,7 @@ export function AddressSection({
           {addresses.map((a) => (
             <label
               key={a.id}
-              className="border-border has-[:checked]:border-accent-ink has-[:checked]:bg-surface rounded-panel flex cursor-pointer gap-3 border p-3"
+              className="border-border has-[:checked]:border-foreground has-[:checked]:bg-deep rounded-panel flex cursor-pointer gap-3 border p-3"
             >
               <input
                 type="radio"

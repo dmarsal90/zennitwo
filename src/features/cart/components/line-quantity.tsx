@@ -7,7 +7,7 @@ import { setQuantity, type CartState } from '../actions';
 import { stepQuantity } from '../domain/shipping';
 
 const step =
-  'border-border hover:border-accent-ink size-9 rounded-full border text-lg leading-none disabled:opacity-50';
+  'border-foreground hover:bg-deep size-11 rounded-full border-2 text-lg leading-none disabled:opacity-50';
 
 /** One form, three submit buttons: the clicked one sends its own `quantity`, so it works without JavaScript. */
 export function LineQuantity({
@@ -59,7 +59,7 @@ export function LineQuantity({
           name="quantity"
           value={0}
           disabled={pending}
-          className="text-muted hover:text-foreground ml-2 py-1 text-sm underline"
+          className="ml-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline"
         >
           {copy.remove}
         </button>

@@ -44,10 +44,7 @@ async function AddressesContent({ locale }: { locale: Locale }) {
   ];
 
   const row = (a: Address) => (
-    <li
-      key={a.id}
-      className="bg-surface border-border rounded-panel flex flex-wrap items-start justify-between gap-4 border p-4"
-    >
+    <li key={a.id} className="bg-surface rounded-panel flex flex-wrap items-start justify-between gap-4 p-5">
       <p className="text-sm">
         <span className="font-medium">
           {a.first_name} {a.last_name}
