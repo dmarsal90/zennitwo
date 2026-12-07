@@ -19,13 +19,6 @@ export function HeroReveal({ children, className }: { children: ReactNode; class
           stagger: 0.1,
           clearProps: 'transform',
         });
-        gsap.from('[data-reveal-fade]', {
-          opacity: 0,
-          duration: 0.8,
-          delay: 0.2,
-          stagger: 0.1,
-          clearProps: 'opacity',
-        });
       },
       root,
     );
