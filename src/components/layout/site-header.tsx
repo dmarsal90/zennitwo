@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { AccountMenu } from '@/features/auth';
@@ -26,11 +27,14 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           </nav>
           <div className="border-border mt-1 border-t pt-1 sm:hidden">{language}</div>
         </MobileMenu>
-        <Link
-          href={`/${locale}`}
-          className="font-display rounded-control inline-flex min-h-11 items-center text-xl font-bold tracking-tight uppercase sm:text-3xl"
-        >
-          {dict.meta.title}
+        <Link href={`/${locale}`} className="rounded-control inline-flex min-h-11 items-center">
+          <Image
+            src="/brand/sennitwo-wordmark.svg"
+            alt={dict.meta.title}
+            width={980}
+            height={574}
+            className="h-10 w-auto sm:h-12"
+          />
         </Link>
         <div className="flex items-center justify-self-end sm:gap-2">
           <div className="hidden sm:block">{language}</div>
