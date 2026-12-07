@@ -90,6 +90,11 @@ export const productPageSchema = z.object({
   }),
 });
 
+export const collectionPageSchema = z.object({
+  data: z.array(productSchema),
+  collection: collectionSchema,
+});
+
 export const filterOptionsSchema = z.object({
   colors: z.array(z.object({ value: z.string(), slug: z.string(), color_code: z.string().nullable() })),
   sizes: z.array(z.object({ value: z.string(), slug: z.string() })),
@@ -101,5 +106,6 @@ export type Variant = z.infer<typeof variantSchema>;
 export type Review = z.infer<typeof reviewSchema>;
 export type Product = z.infer<typeof productSchema>;
 export type ProductPage = z.infer<typeof productPageSchema>;
+export type CollectionPage = z.infer<typeof collectionPageSchema>;
 export type Taxonomy = z.infer<typeof named>;
 export type FilterOptions = z.infer<typeof filterOptionsSchema>;

@@ -4,6 +4,7 @@ import { env } from '@/lib/env';
 import type { ProductFilters } from '../domain/filters';
 import {
   taxonomyListSchema,
+  type CollectionPage,
   type FilterOptions,
   type Product,
   type ProductPage,
@@ -64,4 +65,16 @@ export async function getRelatedProducts(slug: string): Promise<Product[]> {
   'use cache';
   cacheLife('minutes');
   return (await safe(products.related(slug))) ?? [];
+}
+
+/** Unknown or inactive slugs resolve to null (a 404 page); real failures still throw to the error boundary. */
+export async function getCollectionPage(slug: string): Promise<CollectionPage | null> {
+  'use cache';
+  cacheLife('minutes');
+  try {
+    return await products.collection(slug);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
 }

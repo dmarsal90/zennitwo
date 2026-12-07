@@ -25,7 +25,8 @@
   "collections": {
     "title": "Collections",
     "items_one": "{count} item",
-    "items_other": "{count} items"
+    "items_other": "{count} items",
+    "empty": "This collection has no products yet."
   },
   "shop": {
     "title": "Shop",
