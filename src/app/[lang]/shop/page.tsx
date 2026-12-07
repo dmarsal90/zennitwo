@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { lang } from 'next/root-params';
 import { Suspense } from 'react';
 import {
@@ -53,6 +53,11 @@ async function Results({
     getCategories(),
     getBrands(),
   ]);
+
+  // A page past the end (?page=99) would show a total with an empty list; send it to the last page.
+  if (page && page.data.length === 0 && page.meta.total > 0) {
+    redirect(`/${locale}/shop?${toUrlParams({ ...filters, page: page.meta.last_page })}`);
+  }
 
   return (
     <ShopNavigation>
