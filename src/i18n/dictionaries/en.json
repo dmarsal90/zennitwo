@@ -97,7 +97,11 @@
         "generic": "We couldn't send your review. Try again."
       }
     },
-    "show_photo": "Show photo {n} of {total}"
+    "show_photo": "Show photo {n} of {total}",
+    "materials": "Materials",
+    "shipping": "Shipping",
+    "shipping_free_over": "Free shipping on orders over {amount}.",
+    "shipping_cost": "Below that, shipping costs {amount}."
   },
   "auth": {
     "menu": {

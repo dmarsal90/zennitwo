@@ -97,7 +97,11 @@
         "generic": "Deine Bewertung konnte nicht gesendet werden. Versuche es erneut."
       }
     },
-    "show_photo": "Foto {n} von {total} anzeigen"
+    "show_photo": "Foto {n} von {total} anzeigen",
+    "materials": "Material",
+    "shipping": "Versand",
+    "shipping_free_over": "Kostenloser Versand bei Bestellungen über {amount}.",
+    "shipping_cost": "Darunter kostet der Versand {amount}."
   },
   "auth": {
     "menu": {

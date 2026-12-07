@@ -24,7 +24,7 @@ describe('products api', () => {
   it('turns decimal strings into numbers and defaults missing relations', async () => {
     const fetchImpl = respond({ data: product });
     const result = await createProductsApi(createApiClient('http://api.test/api/', fetchImpl)).get('tee');
-    expect(result).toMatchObject({ price: 24.99, images: [], variants: [], reviews: [] });
+    expect(result).toMatchObject({ price: 24.99, material: null, images: [], variants: [], reviews: [] });
     expect(String(fetchImpl.mock.calls[0][0])).toBe('http://api.test/api/products/tee');
   });
 
