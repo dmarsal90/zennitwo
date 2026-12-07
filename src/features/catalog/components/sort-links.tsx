@@ -24,7 +24,7 @@ export function SortLinks({
             key={sort}
             href={href}
             aria-current={current ? 'true' : undefined}
-            className={`rounded-full border px-3 py-1 text-sm ${current ? 'bg-accent text-accent-foreground border-foreground font-semibold' : 'border-border hover:border-accent-ink'}`}
+            className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm ${current ? 'bg-accent text-accent-foreground border-foreground font-semibold' : 'border-border hover:border-accent-ink'}`}
           >
             {dict.shop[sort]}
           </ShopLink>

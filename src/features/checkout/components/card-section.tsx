@@ -74,7 +74,7 @@ export function AddCardForm({ copy, onSaved }: { copy: Copy; onSaved?: (id: numb
       />
       <div className="space-y-1">
         <span className="block text-sm">{copy.card_details}</span>
-        <div className="border-border bg-surface rounded-control border px-3 py-3">
+        <div className="border-border bg-deep rounded-control border px-3 py-3">
           <CardElement
             options={{
               hidePostalCode: true,
@@ -89,11 +89,7 @@ export function AddCardForm({ copy, onSaved }: { copy: Copy; onSaved?: (id: numb
           {message}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={!stripe || busy}
-        className="border-border hover:border-accent-ink rounded-full border px-5 py-2 font-semibold disabled:opacity-60"
-      >
+      <button type="submit" disabled={!stripe || busy} className="btn-secondary btn-sm">
         {copy.card_save}
       </button>
     </form>
@@ -125,7 +121,7 @@ export function CardSection({
           {cards.map((c) => (
             <label
               key={c.id}
-              className={`border-border has-[:checked]:border-accent-ink has-[:checked]:bg-surface rounded-panel flex gap-3 border p-3 ${c.is_expired ? 'opacity-60' : 'cursor-pointer'}`}
+              className={`border-border has-[:checked]:border-foreground has-[:checked]:bg-deep rounded-panel flex gap-3 border p-3 ${c.is_expired ? 'opacity-60' : 'cursor-pointer'}`}
             >
               <input
                 type="radio"

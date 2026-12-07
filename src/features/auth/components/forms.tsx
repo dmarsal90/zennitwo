@@ -9,9 +9,8 @@ import type { FormState } from '../domain/forms';
 
 type Copy = Dictionary['auth'];
 
-const control = 'border-border bg-surface rounded-control w-full border px-3 py-2';
-const submitClass =
-  'bg-accent text-accent-foreground w-full rounded-full px-5 py-3 font-semibold disabled:opacity-60';
+const control = 'border-border bg-deep rounded-control min-h-11 w-full border px-3 py-2';
+const submitClass = 'btn-primary w-full';
 const initial: FormState = {};
 
 const message = (copy: Copy, code?: string) =>
@@ -86,7 +85,7 @@ function Form({
         <input key={key} type="hidden" name={key} value={value} />
       ))}
       {state.ok && success ? (
-        <p role="status" className="bg-surface border-border rounded-panel border p-4">
+        <p role="status" className="bg-deep rounded-panel p-4">
           {success}
         </p>
       ) : (

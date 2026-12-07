@@ -1,10 +1,8 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-export const statusAction =
-  'inline-flex min-h-11 items-center rounded-full border border-foreground px-6 font-semibold transition-colors hover:bg-surface';
-export const statusPrimaryAction =
-  'inline-flex min-h-11 items-center rounded-full bg-accent px-6 font-semibold text-accent-foreground transition-opacity hover:opacity-85';
+export const statusAction = 'btn-secondary';
+export const statusPrimaryAction = 'btn-primary';
 
 /** Shared 403/404/500 view: the copy comes first in the DOM (and on mobile), the illustration (public/status/{code}.webp) after it. */
 export function StatusPage({

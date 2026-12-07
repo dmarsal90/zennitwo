@@ -42,10 +42,7 @@ async function OrderContent({ locale, params }: { locale: Locale; params: Props[
           <CancelOrder orderNumber={order.order_number} locale={locale} copy={dict.myAccount} />
         )}
       </div>
-      <section
-        aria-labelledby="order-sum"
-        className="bg-surface border-border rounded-panel h-fit space-y-4 border p-5"
-      >
+      <section aria-labelledby="order-sum" className="bg-surface rounded-panel h-fit space-y-4 p-6">
         <h2 id="order-sum" className="font-display tracking-display text-2xl font-extrabold">
           {copy.order_title.replace('{number}', order.order_number)}
         </h2>

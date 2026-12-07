@@ -43,10 +43,7 @@ async function VerifyContent({
           </Link>
         ))}
       {(key === 'success' || key === 'already') && (
-        <Link
-          href={`/${locale}/shop`}
-          className="bg-accent text-accent-foreground inline-block rounded-full px-5 py-3 font-semibold"
-        >
+        <Link href={`/${locale}/shop`} className="btn-primary">
           {verify.continue}
         </Link>
       )}

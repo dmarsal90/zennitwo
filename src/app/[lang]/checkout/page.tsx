@@ -37,7 +37,7 @@ async function CheckoutContent({ locale }: { locale: Locale }) {
   // Orders need a verified email (the API answers 403 otherwise), so ask for it before anything else.
   if (!user.email_verified_at) {
     return (
-      <section className="bg-surface border-border rounded-panel max-w-xl space-y-4 border p-5">
+      <section className="bg-surface rounded-panel max-w-xl space-y-4 p-6">
         <h2 className="font-display tracking-display text-2xl font-extrabold">{copy.verify_title}</h2>
         <p className="text-muted">{copy.verify_text}</p>
         <ResendForm locale={locale} copy={dict.auth} />

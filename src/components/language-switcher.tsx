@@ -37,7 +37,7 @@ export function LanguageSwitcher({ current, label }: { current: Locale; label: s
         </svg>
       </button>
       {open && (
-        <ul className="border-border bg-surface rounded-panel absolute right-0 mt-2 min-w-32 border p-1 shadow-lg">
+        <ul className="bg-surface rounded-panel shadow-product absolute right-0 mt-2 min-w-32 p-1">
           {locales.map((locale) => (
             <li key={locale}>
               <a

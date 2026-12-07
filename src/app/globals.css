@@ -201,3 +201,53 @@ textarea::placeholder {
   color: rgb(255 255 255 / 0.9);
   opacity: 1;
 }
+
+/* Buttons: deep fill with a white border for the main action, outline for the rest. Utilities (w-full...) still win. */
+@layer components {
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--foreground);
+    border-radius: var(--radius-control);
+    padding-inline: 1.5rem;
+    text-align: center;
+    font-weight: 700;
+    transition: background-color 180ms;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 80%, white);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--deep);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+  }
+  .btn-primary:disabled,
+  .btn-secondary:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+/* Errors and warnings carry an icon, so they never rely on colour alone (the sale token is white on this palette). */
+.text-sale::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.15em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.01'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}

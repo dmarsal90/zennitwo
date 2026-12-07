@@ -7,8 +7,7 @@ import { avatarProblem } from '../domain/avatar';
 import type { FormState } from '../domain/forms';
 import { Avatar } from './avatar';
 
-const button =
-  'border-border hover:border-accent-ink rounded-full border px-4 py-2 text-sm font-semibold disabled:opacity-60';
+const button = 'btn-secondary btn-sm';
 
 export function AvatarForm({
   user,
@@ -25,10 +24,7 @@ export function AvatarForm({
   const error = code ? (copy.errors[code as keyof typeof copy.errors] ?? copy.errors.generic) : null;
 
   return (
-    <section
-      aria-labelledby="photo-title"
-      className="bg-surface border-border rounded-panel space-y-3 border p-4"
-    >
+    <section aria-labelledby="photo-title" className="bg-surface rounded-panel space-y-3 p-5">
       <h2 id="photo-title" className="font-display tracking-display font-extrabold">
         {copy.account.photo_title}
       </h2>

@@ -57,17 +57,11 @@ export function OrderStatus({
       {gaveUp && !paid && !failed && <p className="text-muted text-sm">{copy.confirming_help}</p>}
       <div className="flex flex-wrap gap-3">
         {failed ? (
-          <Link
-            href={`/${locale}/checkout`}
-            className="bg-accent text-accent-foreground rounded-full px-6 py-3 font-semibold"
-          >
+          <Link href={`/${locale}/checkout`} className="btn-primary">
             {copy.back_checkout}
           </Link>
         ) : (
-          <Link
-            href={`/${locale}/shop`}
-            className="border-border hover:border-accent-ink rounded-full border px-6 py-3 font-semibold"
-          >
+          <Link href={`/${locale}/shop`} className="btn-secondary">
             {copy.continue_shopping}
           </Link>
         )}
