@@ -16,7 +16,7 @@ export function Price({
 
   return (
     <p className="flex items-baseline gap-2">
-      <span className="font-bold">{format(amount)}</span>
+      <span className="text-lg font-bold">{format(amount)}</span>
       {onSale && <s className="text-muted text-sm">{format(compareAt)}</s>}
     </p>
   );

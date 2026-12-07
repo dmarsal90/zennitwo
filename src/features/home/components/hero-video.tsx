@@ -87,7 +87,7 @@ export function HeroVideo({ playLabel, pauseLabel }: { playLabel: string; pauseL
         type="button"
         onClick={toggle}
         aria-label={playing ? pauseLabel : playLabel}
-        className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80"
+        className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-full border-2 border-white bg-black/60 text-white hover:bg-black/80"
       >
         <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-current">
           {playing ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 5v14l11-7z" />}

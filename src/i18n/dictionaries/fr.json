@@ -18,7 +18,7 @@
   },
   "hero": {
     "title": "Fait pour la rue.",
-    "cta": "Découvrir la collection",
+    "cta": "Voir le drop",
     "pause": "Mettre la vidéo en pause",
     "play": "Lire la vidéo"
   },
@@ -326,6 +326,7 @@
     "err_provider": "Nous n'avons pas pu joindre le prestataire de paiement. Réessayez plus tard."
   },
   "home": {
-    "latest": "Dernier drop"
+    "latest": "Dernier drop",
+    "view_all": "Tout voir"
   }
 }

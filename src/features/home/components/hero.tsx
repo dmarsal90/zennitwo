@@ -7,7 +7,7 @@ import { HeroVideo } from './hero-video';
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section className="relative isolate h-[22.5rem] overflow-hidden bg-black text-white sm:h-[30rem] lg:h-[35rem]">
+    <section className="relative isolate h-[22.5rem] overflow-hidden rounded-[0.875rem] bg-black text-white sm:h-[30rem] md:rounded-[1.25rem] lg:h-[35rem]">
       {/* Decorative: the headline says what the section is about. Always painted, the video fades in over it. */}
       <Image
         src="/hero/poster.webp"
@@ -21,14 +21,14 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <HeroReveal className="relative flex h-full max-w-2xl flex-col items-start justify-center px-6 md:px-12">
         <h1
           data-reveal
-          className="font-display tracking-display text-4xl leading-[1.1] font-extrabold sm:text-5xl lg:text-6xl"
+          className="font-display tracking-display text-4xl leading-[1.1] font-extrabold sm:text-5xl lg:text-7xl"
         >
           {dict.hero.title}
         </h1>
         <Link
           href={`/${locale}/shop`}
           data-reveal
-          className="mt-4 inline-flex min-h-11 items-center text-lg font-medium underline underline-offset-8 hover:no-underline"
+          className="bg-accent text-accent-foreground border-foreground hover:bg-deep mt-6 inline-flex min-h-12 items-center rounded-full border-2 px-6 text-lg font-bold"
         >
           {dict.hero.cta}
         </Link>

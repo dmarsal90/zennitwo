@@ -18,7 +18,7 @@
   },
   "hero": {
     "title": "Hecho para la calle.",
-    "cta": "Ver la colección",
+    "cta": "Ver el lanzamiento",
     "pause": "Pausar vídeo",
     "play": "Reproducir vídeo"
   },
@@ -326,6 +326,7 @@
     "err_provider": "No hemos podido contactar con el proveedor de pagos. Inténtalo más tarde."
   },
   "home": {
-    "latest": "Último lanzamiento"
+    "latest": "Último lanzamiento",
+    "view_all": "Ver todo"
   }
 }

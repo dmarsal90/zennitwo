@@ -18,7 +18,7 @@
   },
   "hero": {
     "title": "Fatto per la strada.",
-    "cta": "Scopri la collezione",
+    "cta": "Scopri il drop",
     "pause": "Metti in pausa il video",
     "play": "Riproduci il video"
   },
@@ -326,6 +326,7 @@
     "err_provider": "Non siamo riusciti a contattare il fornitore dei pagamenti. Riprova più tardi."
   },
   "home": {
-    "latest": "Ultimo drop"
+    "latest": "Ultimo drop",
+    "view_all": "Vedi tutto"
   }
 }

@@ -19,8 +19,11 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
       default="none"
     >
       <li>
-        <Link href={`/${locale}/shop/${product.slug}`} className="group block">
-          <div className="bg-surface shadow-product relative aspect-square p-[clamp(10px,2vw,20px)]">
+        <Link
+          href={`/${locale}/shop/${product.slug}`}
+          className="group block transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+        >
+          <div className="bg-surface shadow-product rounded-card relative aspect-square overflow-hidden p-[clamp(12px,2vw,20px)]">
             {image ? (
               // shortcut: unoptimized until the image host is known, then add remotePatterns and drop this.
               <div className="relative size-full">
@@ -30,7 +33,7 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
                   fill
                   unoptimized
                   sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  className="object-contain transition-transform duration-200 group-hover:scale-105"
+                  className="object-contain transition-transform duration-200 group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
                 />
               </div>
             ) : (
@@ -45,10 +48,10 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
             )}
           </div>
           <div className="mt-3 space-y-1 px-1">
-            {product.brand && (
-              <p className="text-muted text-xs tracking-wide uppercase">{product.brand.name}</p>
-            )}
-            <h3 className="font-medium group-hover:underline">{product.name}</h3>
+            {product.brand && <p className="text-sm tracking-wide uppercase">{product.brand.name}</p>}
+            <h3 className="font-display font-bold underline-offset-4 group-hover:underline">
+              {product.name}
+            </h3>
             <Price amount={product.price} compareAt={product.compare_at_price} locale={locale} />
           </div>
         </Link>
