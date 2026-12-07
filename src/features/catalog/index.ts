@@ -2,6 +2,7 @@ export { getCollections } from './api/home-data';
 export {
   getBrands,
   getCategories,
+  getCollectionPage,
   getFilterOptions,
   getProduct,
   getProductPage,

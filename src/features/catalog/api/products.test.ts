@@ -37,6 +37,20 @@ describe('products api', () => {
     );
   });
 
+  it('reads a collection with its products and escapes the slug', async () => {
+    const fetchImpl = respond({
+      data: [product],
+      collection: { id: 2, name: 'Basics', slug: 'basics', description: null },
+    });
+    const api = createProductsApi(createApiClient('http://api.test/api/', fetchImpl));
+    const result = await api.collection('basics/../x');
+    expect(result.collection.name).toBe('Basics');
+    expect(result.data[0].price).toBe(24.99);
+    expect(String(fetchImpl.mock.calls[0][0])).toBe(
+      'http://api.test/api/collections/basics%2F..%2Fx/products?per_page=100',
+    );
+  });
+
   it('posts a review for the product with the bearer token', async () => {
     const fetchImpl = respond({ data: { id: 9 } });
     const api = createProductsApi(createApiClient('http://api.test/api/', fetchImpl));
