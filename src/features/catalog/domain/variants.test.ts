@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Variant } from './schemas';
-import { defaultSelection, findVariant, isOptionAvailable, optionGroups } from './variants';
+import { defaultSelection, findVariant, imagesForColor, isOptionAvailable, optionGroups } from './variants';
 
 const av = (attribute: string, slug: string, sort_order = 0) => ({
   value: slug.toUpperCase(),
@@ -58,5 +58,20 @@ describe('variants', () => {
     const groups = optionGroups(variants);
     expect(findVariant(variants, { color: 'red' }, groups)).toBeUndefined();
     expect(findVariant(variants, { color: 'red', size: 'l' }, groups)?.id).toBe(3);
+  });
+});
+
+describe('imagesForColor', () => {
+  const photo = (id: number, color: string | null) => ({ id, color });
+
+  it('keeps the photos of the colour and the ones for every colour, in order', () => {
+    const images = [photo(1, 'blue'), photo(2, null), photo(3, 'black')];
+    expect(imagesForColor(images, 'black').map((i) => i.id)).toEqual([2, 3]);
+  });
+
+  it('falls back to every photo when none apply, so the gallery is not empty', () => {
+    const images = [photo(1, 'blue'), photo(2, 'black')];
+    expect(imagesForColor(images, 'red')).toEqual(images);
+    expect(imagesForColor(images, undefined)).toEqual(images);
   });
 });

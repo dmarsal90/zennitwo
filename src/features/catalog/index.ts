@@ -26,6 +26,7 @@ export { FiltersForm } from './components/filters-form';
 export { Pagination } from './components/pagination';
 export { ProductGrid } from './components/product-grid';
 export { ProductSection } from './components/product-section';
+export { ProductSelection } from './components/product-selection';
 export { SortLinks } from './components/sort-links';
 export { ProductGallery } from './components/product-gallery';
 export { Price } from './components/price';

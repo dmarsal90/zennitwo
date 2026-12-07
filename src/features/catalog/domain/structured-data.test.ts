@@ -65,7 +65,7 @@ describe('productJsonLd', () => {
     expect(productJsonLd(product, ctx)).not.toHaveProperty('aggregateRating');
     const reviewed = {
       ...product,
-      images: [{ id: 1, url: '/storage/tee.jpg', alt: null, position: 1 }],
+      images: [{ id: 1, url: '/storage/tee.jpg', alt: null, position: 1, color: null }],
       reviews: [
         {
           id: 1,

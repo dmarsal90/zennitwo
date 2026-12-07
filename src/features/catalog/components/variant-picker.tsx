@@ -13,6 +13,7 @@ import {
   optionGroups,
 } from '../domain/variants';
 import { Price } from './price';
+import { useSelectedColor } from './product-selection';
 
 const LOW_STOCK = 5;
 
@@ -39,6 +40,7 @@ export function VariantPicker({
 }) {
   const groups = optionGroups(variants);
   const [selection, setSelection] = useState(() => defaultSelection(variants));
+  const { setColor } = useSelectedColor();
   const selected = findVariant(variants, selection, groups);
 
   let status = dict.product.select_options;
@@ -73,7 +75,10 @@ export function VariantPicker({
                     value={value.slug}
                     checked={selection[group.slug] === value.slug}
                     disabled={!available}
-                    onChange={() => setSelection({ ...selection, [group.slug]: value.slug })}
+                    onChange={() => {
+                      setSelection({ ...selection, [group.slug]: value.slug });
+                      if (group.slug === 'color') setColor(value.slug);
+                    }}
                     className="peer sr-only"
                   />
                   <span className="border-foreground peer-checked:bg-accent peer-focus-visible:outline-foreground rounded-control flex min-h-11 min-w-14 cursor-pointer items-center justify-center gap-2 border-2 px-4 font-bold peer-checked:shadow-[0_0_0_3px_var(--surface),0_0_0_5px_#fff] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-disabled:cursor-not-allowed peer-disabled:line-through peer-disabled:opacity-80">

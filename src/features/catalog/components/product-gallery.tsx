@@ -4,11 +4,20 @@ import Image from 'next/image';
 import { useState } from 'react';
 import type { Dictionary } from '@/i18n/get-dictionary';
 import type { Product } from '../domain/schemas';
+import { imagesForColor } from '../domain/variants';
+import { useSelectedColor } from './product-selection';
 
 /** The photo sits on a neutral tile; with several photos, thumbnails below pick the one shown. */
 export function ProductGallery({ product, dict }: { product: Product; dict: Dictionary }) {
-  const images = [...product.images].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
-  const [index, setIndex] = useState(0);
+  const { color } = useSelectedColor();
+  const images = imagesForColor(
+    [...product.images].sort((a, b) => (a.position ?? 0) - (b.position ?? 0)),
+    color,
+  );
+  // A new colour starts on its first photo, also when coming back to a colour left on another thumbnail.
+  const [pick, setPick] = useState({ color, index: 0 });
+  if (pick.color !== color) setPick({ color, index: 0 });
+  const index = pick.color === color ? pick.index : 0;
   const current = images[index];
 
   if (!current) {
@@ -41,7 +50,7 @@ export function ProductGallery({ product, dict }: { product: Product; dict: Dict
             <li key={image.id}>
               <button
                 type="button"
-                onClick={() => setIndex(i)}
+                onClick={() => setPick({ color, index: i })}
                 aria-current={i === index}
                 aria-label={dict.product.show_photo
                   .replace('{n}', String(i + 1))
