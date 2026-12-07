@@ -81,7 +81,7 @@ async function Results({
           ) : page.data.length === 0 ? (
             <p>{dict.shop.empty}</p>
           ) : (
-            <ProductGrid products={page.data} locale={locale} dict={dict} />
+            <ProductGrid products={page.data} locale={locale} dict={dict} headingLevel="h2" />
           )}
         </div>
         {page && <Pagination filters={filters} lastPage={page.meta.last_page} locale={locale} dict={dict} />}

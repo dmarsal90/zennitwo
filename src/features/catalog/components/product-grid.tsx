@@ -6,7 +6,19 @@ import type { Dictionary } from '@/i18n/get-dictionary';
 import type { Product } from '../domain/schemas';
 import { Price } from './price';
 
-function ProductCard({ product, locale, dict }: { product: Product; locale: Locale; dict: Dictionary }) {
+type HeadingLevel = 'h2' | 'h3';
+
+function ProductCard({
+  product,
+  locale,
+  dict,
+  Title,
+}: {
+  product: Product;
+  locale: Locale;
+  dict: Dictionary;
+  Title: HeadingLevel;
+}) {
   const image = product.images[0];
   const onSale = product.compare_at_price !== null && product.compare_at_price > product.price;
 
@@ -49,9 +61,9 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
           </div>
           <div className="mt-3 space-y-1 px-1">
             {product.brand && <p className="text-sm tracking-wide uppercase">{product.brand.name}</p>}
-            <h3 className="font-display font-bold underline-offset-4 group-hover:underline">
+            <Title className="font-display font-bold underline-offset-4 group-hover:underline">
               {product.name}
-            </h3>
+            </Title>
             <Price amount={product.price} compareAt={product.compare_at_price} locale={locale} />
           </div>
         </Link>
@@ -60,19 +72,22 @@ function ProductCard({ product, locale, dict }: { product: Product; locale: Loca
   );
 }
 
+// Pass headingLevel="h2" when the grid sits directly under the page h1 (the shop listing).
 export function ProductGrid({
   products,
   locale,
   dict,
+  headingLevel = 'h3',
 }: {
   products: Product[];
   locale: Locale;
   dict: Dictionary;
+  headingLevel?: HeadingLevel;
 }) {
   return (
     <ul className="grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} locale={locale} dict={dict} />
+        <ProductCard key={product.id} product={product} locale={locale} dict={dict} Title={headingLevel} />
       ))}
     </ul>
   );
