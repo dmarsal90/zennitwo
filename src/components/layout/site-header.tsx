@@ -6,7 +6,8 @@ import { LanguageSwitcher } from '@/components/language-switcher';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/get-dictionary';
 
-const navLink = 'inline-flex min-h-11 items-center text-sm font-semibold hover:underline underline-offset-4';
+const navLink =
+  'font-display inline-flex min-h-11 items-center text-base font-bold hover:underline underline-offset-4';
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
