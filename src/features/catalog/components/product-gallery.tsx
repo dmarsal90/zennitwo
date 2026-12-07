@@ -14,8 +14,9 @@ export function ProductGallery({ product, dict }: { product: Product; dict: Dict
     [...product.images].sort((a, b) => (a.position ?? 0) - (b.position ?? 0)),
     color,
   );
-  // The chosen thumbnail only counts for the colour it was chosen in; a new colour starts on its first photo.
+  // A new colour starts on its first photo, also when coming back to a colour left on another thumbnail.
   const [pick, setPick] = useState({ color, index: 0 });
+  if (pick.color !== color) setPick({ color, index: 0 });
   const index = pick.color === color ? pick.index : 0;
   const current = images[index];
 
