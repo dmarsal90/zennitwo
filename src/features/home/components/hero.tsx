@@ -7,18 +7,15 @@ import { HeroVideo } from './hero-video';
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section className="relative isolate h-[22.5rem] overflow-hidden rounded-[0.875rem] bg-black text-white sm:h-[30rem] md:rounded-[1.25rem] lg:h-[35rem]">
-      {/* Decorative: the headline says what the section is about. Always painted, the video fades in over it. */}
-      <Image
-        src="/hero/poster.webp"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-10 object-cover object-[62%_center] sm:object-center"
-      />
-      <HeroVideo playLabel={dict.hero.play} pauseLabel={dict.hero.pause} />
-      <HeroReveal className="relative flex h-full max-w-2xl flex-col items-start justify-center px-6 md:px-12">
+    // As wide as the page but never taller than the screen, in the footage's own 16:9, so nothing is cropped.
+    <section className="relative mx-auto w-full max-w-[calc((100svh-8rem)*16/9)]">
+      <div className="relative isolate aspect-video overflow-hidden rounded-[0.875rem] bg-black md:rounded-[1.25rem]">
+        {/* Decorative: the headline says what the section is about. Always painted, the video fades in over it. */}
+        <Image src="/hero/poster.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+        <HeroVideo />
+      </div>
+      {/* Phones have no room to print over the picture without covering the people, so it goes underneath. */}
+      <HeroReveal className="flex flex-col items-start pt-5 sm:absolute sm:inset-0 sm:max-w-2xl sm:justify-center sm:px-6 sm:pt-0 sm:text-white md:px-12">
         <h1
           data-reveal
           className="font-display tracking-display text-4xl leading-[1.1] font-extrabold sm:text-5xl lg:text-7xl"

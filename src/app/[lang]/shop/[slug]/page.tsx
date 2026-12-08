@@ -119,14 +119,6 @@ async function ProductDetail({ locale, params }: { locale: Locale; params: Props
           <ProductGallery product={product} dict={dict} />
           <div className="bg-surface rounded-panel space-y-6 p-[clamp(1rem,2.5vw,2rem)] lg:sticky lg:top-24 lg:self-start">
             <header className="space-y-2">
-              {product.brand && (
-                <Link
-                  href={`/${locale}/shop?brand=${product.brand.slug}`}
-                  className="text-sm tracking-wide uppercase hover:underline"
-                >
-                  {product.brand.name}
-                </Link>
-              )}
               <h1 className="font-display tracking-display text-2xl leading-[1.1] font-extrabold uppercase md:text-4xl">
                 {product.name}
               </h1>

@@ -60,7 +60,6 @@ function ProductCard({
             )}
           </div>
           <div className="mt-3 space-y-1 px-1">
-            {product.brand && <p className="text-sm tracking-wide uppercase">{product.brand.name}</p>}
             <Title className="font-display font-bold underline-offset-4 group-hover:underline">
               {product.name}
             </Title>

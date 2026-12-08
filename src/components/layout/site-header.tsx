@@ -16,6 +16,18 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
   return (
     <header className="bg-background relative z-40 sm:sticky sm:top-0">
       <div className="mx-auto grid h-16 max-w-[100rem] grid-cols-[1fr_auto_1fr] items-center gap-x-2 px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
+        <Link
+          href={`/${locale}`}
+          className="rounded-control inline-flex min-h-11 items-center justify-self-start"
+        >
+          <Image
+            src="/brand/sennitwo-wordmark.svg"
+            alt={dict.meta.title}
+            width={980}
+            height={574}
+            className="h-10 w-auto sm:h-12"
+          />
+        </Link>
         <MobileMenu label={dict.nav.menu}>
           <nav aria-label={dict.nav.menu} className="flex flex-col gap-1 sm:flex-row sm:gap-2">
             <Link href={`/${locale}/shop`} className={navLink}>
@@ -27,15 +39,6 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           </nav>
           <div className="border-border mt-1 border-t pt-1 sm:hidden">{language}</div>
         </MobileMenu>
-        <Link href={`/${locale}`} className="rounded-control inline-flex min-h-11 items-center">
-          <Image
-            src="/brand/sennitwo-wordmark.svg"
-            alt={dict.meta.title}
-            width={980}
-            height={574}
-            className="h-10 w-auto sm:h-12"
-          />
-        </Link>
         <div className="flex items-center justify-self-end sm:gap-2">
           <div className="hidden sm:block">{language}</div>
           <Suspense>

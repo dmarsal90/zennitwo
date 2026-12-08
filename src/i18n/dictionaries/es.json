@@ -18,9 +18,7 @@
   },
   "hero": {
     "title": "Hecho para la calle.",
-    "cta": "Ver el lanzamiento",
-    "pause": "Pausar vídeo",
-    "play": "Reproducir vídeo"
+    "cta": "Ver el lanzamiento"
   },
   "collections": {
     "title": "Colecciones",
