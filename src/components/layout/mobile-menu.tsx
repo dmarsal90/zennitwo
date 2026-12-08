@@ -38,7 +38,7 @@ export function MobileMenu({ label, children }: { label: string; children: React
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={() => setOpen(!open)}
-        className="rounded-control -ml-2 inline-flex size-11 items-center justify-center sm:hidden"
+        className="rounded-control inline-flex size-11 items-center justify-center sm:hidden"
       >
         <svg
           viewBox="0 0 24 24"
@@ -56,7 +56,7 @@ export function MobileMenu({ label, children }: { label: string; children: React
       <div
         id="site-menu"
         onClick={(event) => (event.target as Element).closest('a') && setOpen(false)}
-        className={`${open ? 'flex' : 'hidden'} bg-surface rounded-panel shadow-product absolute inset-x-4 top-full flex-col gap-1 p-3 sm:static sm:-ml-2 sm:flex sm:flex-row sm:items-center sm:gap-6 sm:rounded-none sm:bg-transparent sm:p-0 sm:shadow-none`}
+        className={`${open ? 'flex' : 'hidden'} bg-surface rounded-panel shadow-product absolute inset-x-4 top-full flex-col gap-1 p-3 sm:static sm:flex sm:flex-row sm:items-center sm:gap-6 sm:rounded-none sm:bg-transparent sm:p-0 sm:shadow-none`}
       >
         {children}
       </div>

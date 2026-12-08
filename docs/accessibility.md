@@ -16,6 +16,8 @@ Palette from the V5 brief (`--background`, `--surface`, `--deep` in `src/app/glo
 
 Everything printed directly on the cyan page (H1/H2, nav links, body copy on the home and status pages, footer, the `Latest drop` heading) is white on `#00AEDB` and does not meet WCAG AA. The client asked for this palette after being warned of the ratio, so it is kept as a recorded decision. **The site is not claimed to conform to WCAG 2.x AA.**
 
+The hero video loops with no pause control, also by client decision, so WCAG 2.2.2 (Pause, Stop, Hide) is not met. Visitors who ask for reduced motion or data saving get the still poster instead.
+
 A page colour of `#0081A2` would give white text 4.5:1; any change of the brand cyan is a design decision and has not been made.
 
 ## Mitigations in place
