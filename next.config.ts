@@ -1,7 +1,14 @@
 import type { NextConfig } from 'next';
+import { contentSecurityPolicy } from './src/lib/csp';
 
-// shortcut: no CSP yet (the inline theme script needs a hash or nonce); add it in the launch-quality phase.
 const securityHeaders = [
+  {
+    key: 'Content-Security-Policy',
+    value: contentSecurityPolicy({
+      dev: process.env.NODE_ENV === 'development',
+      https: process.env.NEXT_PUBLIC_SITE_URL?.startsWith('https:') ?? false,
+    }),
+  },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
