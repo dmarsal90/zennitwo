@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { HTML_LIMITED_BOT_UA_RE } from 'next/dist/shared/lib/router/utils/html-bots';
 import { contentSecurityPolicy } from './src/lib/csp';
 
 const securityHeaders = [
@@ -20,6 +21,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // AI crawlers do not run JavaScript, so they also get the metadata in <head>. Setting this replaces Next's own
+  // list, hence the internal import.
+  htmlLimitedBots: new RegExp(
+    `${HTML_LIMITED_BOT_UA_RE.source}|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User|Perplexity`,
+    'i',
+  ),
   // Server Actions default to a 1 MB body; avatar uploads are capped at 2 MB (see domain/avatar.ts).
   experimental: { authInterrupts: true, serverActions: { bodySizeLimit: '3mb' } },
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],

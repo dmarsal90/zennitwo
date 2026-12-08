@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: openGraphLocale[locale],
       alternateLocale: locales.filter((l) => l !== locale).map((l) => openGraphLocale[l]),
     },
-    twitter: { card: 'summary', title: dict.meta.title, description: dict.meta.description },
+    twitter: { card: 'summary_large_image', title: dict.meta.title, description: dict.meta.description },
   };
 }
 
@@ -61,7 +61,13 @@ export default async function HomePage() {
         data={{
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'Organization', '@id': `${site}/#organization`, name: dict.meta.title, url: site },
+            {
+              '@type': 'Organization',
+              '@id': `${site}/#organization`,
+              name: dict.meta.title,
+              url: site,
+              logo: `${site}/apple-icon.png`,
+            },
             {
               '@type': 'WebSite',
               '@id': `${url}#website`,

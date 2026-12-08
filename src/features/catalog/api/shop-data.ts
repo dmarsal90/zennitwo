@@ -31,6 +31,20 @@ export async function getProductPage(filters: ProductFilters): Promise<ProductPa
   return safe(products.list(filters));
 }
 
+/** Every active product, for the sitemap and llms.txt. */
+export async function getAllProducts(): Promise<Product[]> {
+  'use cache';
+  cacheLife('minutes');
+  const all: Product[] = [];
+  for (let page = 1; ; page++) {
+    const result = await safe(
+      products.list({ color: [], size: [], onSale: false, sort: 'newest', page }, 100),
+    );
+    all.push(...(result?.data ?? []));
+    if (!result || page >= result.meta.last_page) return all;
+  }
+}
+
 export async function getFilterOptions(): Promise<FilterOptions> {
   'use cache';
   cacheLife('minutes');

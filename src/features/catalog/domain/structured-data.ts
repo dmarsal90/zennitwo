@@ -51,6 +51,7 @@ export function productJsonLd(product: Product, { site, locale, currency, assetB
       description: product.short_description ?? product.description,
     }),
     ...(images.length > 0 && { image: images }),
+    ...(product.material && { material: product.material }),
     ...(product.brand && { brand: { '@type': 'Brand', name: product.brand.name } }),
     offers:
       low === high

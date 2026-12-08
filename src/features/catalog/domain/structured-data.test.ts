@@ -45,6 +45,11 @@ const product: Product = {
 };
 
 describe('productJsonLd', () => {
+  it('states the material only when the product has one', () => {
+    expect(productJsonLd(product, ctx)).not.toHaveProperty('material');
+    expect(productJsonLd({ ...product, material: 'Cotton' }, ctx)).toHaveProperty('material', 'Cotton');
+  });
+
   it('uses an aggregate offer for variants with different prices and reports stock', () => {
     const { offers } = productJsonLd(product, ctx);
     expect(offers).toMatchObject({
