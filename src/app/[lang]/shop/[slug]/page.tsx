@@ -42,7 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         'x-default': `/${defaultLocale}/shop/${slug}`,
       },
     },
-    openGraph: { type: 'website', title: product.name, description, url: `/${locale}/shop/${slug}` },
+    openGraph: {
+      type: 'website',
+      title: product.name,
+      description,
+      url: `/${locale}/shop/${slug}`,
+      ...(product.images[0] && {
+        images: new URL(product.images[0].url, env.NEXT_PUBLIC_API_URL).href,
+      }),
+    },
   };
 }
 
