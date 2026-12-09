@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound, redirect } from 'next/navigation';
 import { lang } from 'next/root-params';
 import { Suspense } from 'react';
@@ -47,15 +48,31 @@ async function OrderContent({ locale, params }: { locale: Locale; params: Props[
           {copy.order_title.replace('{number}', order.order_number)}
         </h2>
         <ul className="divide-border divide-y text-sm">
-          {order.items.map((item, i) => (
-            <li key={i} className="flex justify-between gap-3 py-2">
-              <span>
-                {item.quantity} × {item.product_name}
-                {item.variant_name && <span className="text-muted block">{item.variant_name}</span>}
-              </span>
-              <span>{money(item.total)}</span>
-            </li>
-          ))}
+          {order.items.map((item, i) => {
+            const photo = item.product?.images.find((image) => image.url);
+            return (
+              <li key={i} className="flex items-center gap-3 py-2">
+                <span className="bg-deep rounded-card relative block size-14 shrink-0 overflow-hidden">
+                  {photo?.url && (
+                    // shortcut: unoptimized until the image host is known, then add remotePatterns and drop this.
+                    <Image
+                      src={photo.url}
+                      alt={photo.alt ?? item.product_name}
+                      fill
+                      unoptimized
+                      sizes="56px"
+                      className="object-contain p-1"
+                    />
+                  )}
+                </span>
+                <span className="min-w-0 flex-1">
+                  {item.quantity} × {item.product_name}
+                  {item.variant_name && <span className="text-muted block">{item.variant_name}</span>}
+                </span>
+                <span>{money(item.total)}</span>
+              </li>
+            );
+          })}
         </ul>
         <dl className="space-y-1 text-sm">
           <div className="flex justify-between">
