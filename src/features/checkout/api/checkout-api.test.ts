@@ -18,6 +18,17 @@ const order = {
 };
 
 describe('checkout api', () => {
+  it('keeps the photos of an order line and accepts lines without them', async () => {
+    const photo = { url: 'http://api.test/storage/blue.jpg', alt: null };
+    const lines = [{ ...order.items[0], product: { images: [photo] } }, order.items[0]];
+    const api = createCheckoutApi(
+      createApiClient('http://api.test/api/', respond({ data: { ...order, items: lines } })),
+    );
+    const result = await api.order(ctx, 'ORD-1');
+    expect(result.items[0].product?.images).toEqual([photo]);
+    expect(result.items[1].product).toBeUndefined();
+  });
+
   it('creates the payment and returns the order with the client secret', async () => {
     const fetchImpl = respond({ order, payment_intent: { id: 'pi_1', client_secret: 'pi_1_secret' } });
     const api = createCheckoutApi(createApiClient('http://api.test/api/', fetchImpl));

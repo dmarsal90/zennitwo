@@ -55,6 +55,12 @@ export const orderSchema = z.object({
         variant_name: z.string().nullable().optional(),
         quantity: z.number(),
         total: money,
+        // The API lists the photos of the ordered colour first.
+        product: z
+          .object({
+            images: z.array(z.object({ url: z.string().nullable(), alt: z.string().nullable() })).default([]),
+          })
+          .nullish(),
       }),
     )
     .default([]),
